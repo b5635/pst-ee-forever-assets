@@ -33,18 +33,47 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat > notes.md <<NOTES
-          Rebuilt from commit ${GITHUB_SHA::7}.
+          ## PST EE Forever: HD art and dynamic lighting downloads
 
-          Zips over 2 GiB are split in parts (GitHub allows 2 GiB a file). Put the parts back together
-          before you open the zip:
+          The optional big files for the [PST EE Forever mod](https://www.nexusmods.com/planescapetormentenhancededition/mods/27).
+          The mod itself (\`pst_forever-<version>.zip\`) is not here. Get it from
+          [Nexus Mods](https://www.nexusmods.com/planescapetormentenhancededition/mods/27?tab=files) or the
+          [main repo's releases](https://github.com/b5635/pst-ee-forever/releases).
 
-          - Windows: \`copy /b pst_forever-hd-areas.zip.001+pst_forever-hd-areas.zip.002 pst_forever-hd-areas.zip\`
+          Everything below is also on [Nexus Mods](https://www.nexusmods.com/planescapetormentenhancededition/mods/27?tab=files).
+          This page is a mirror, built from commit ${GITHUB_SHA::7}. Other builds: [all releases](https://github.com/${GITHUB_REPOSITORY}/releases).
+
+          ### Which file do I download?
+
+          Take only the ones you want. Each turns on by itself once its files are in the game folder.
+
+          | File | What it is |
+          |---|---|
+          | \`pst_forever-lighting.zip\` | Dynamic lighting maps (shadows, torches, time of day) |
+          | \`pst_forever-hd-areas.zip.001\` + \`.002\` | HD area backgrounds (two parts, see below) |
+          | \`pst_forever-hd-creatures.zip.001\` + \`.002\` | HD creature sprites (two parts, see below) |
+          | \`pst_forever-hd-effects.zip\` | HD spell effects and area animations |
+          | \`pst_forever-hd-portraits.zip\` | HD portraits and paperdolls |
+
+          Ignore "Source code". It only holds the tools that build these zips.
+
+          ### Install
+
+          Install the PST EE Forever mod first. Then unzip into the game folder, next to \`Torment.exe\`.
+
+          ### Files ending in .001 and .002
+
+          GitHub does not allow a file over 2 GiB, so HD areas and HD creatures come in two parts each.
+          Join the parts, then unzip the result:
+
+          - Windows (Command Prompt, in the download folder): \`copy /b pst_forever-hd-areas.zip.001+pst_forever-hd-areas.zip.002 pst_forever-hd-areas.zip\`
           - Linux/macOS: \`cat pst_forever-hd-areas.zip.* > pst_forever-hd-areas.zip\`
 
-          Unzip into the game folder, the layout matches it.
+          Same for \`pst_forever-hd-creatures\`. Delete the parts afterwards if you like. On Nexus Mods these are single files.
           NOTES
+          DATE=$(date -u +%Y-%m-%d)
           gh release create "${{ steps.tag.outputs.tag }}" --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" --title "Assets ${{ steps.tag.outputs.tag }}" --notes-file notes.md
+            --target "$GITHUB_SHA" --title "HD art and lighting downloads, $DATE (build ${GITHUB_SHA::7})" --notes-file notes.md
 
   build:
     needs: create-release
