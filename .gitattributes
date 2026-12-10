@@ -1,2 +1,6 @@
 # Never touch bytes: these are game files that get re-zipped.
 * -text -diff -merge
+
+# GitHub "Source code" downloads skip the 9 GB of assets; the release zips are the download.
+packs/** export-ignore
+manifests/** export-ignore
