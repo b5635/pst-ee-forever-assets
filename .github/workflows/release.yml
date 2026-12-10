@@ -1,0 +1,70 @@
+name: Build release zips
+
+# Any push that touches the assets rebuilds the five zips and publishes them as a release.
+# Commits marked [skip ci] (the middle batches of a big upload) do not start it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packs/**"
+      - "manifests/**"
+      - "tools/build_zip.py"
+      - "tools/packs.py"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - id: tag
+        run: echo "tag=assets-$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<NOTES
+          Rebuilt from commit ${GITHUB_SHA::7}.
+
+          Zips over 2 GiB are split in parts (GitHub allows 2 GiB a file). Put the parts back together
+          before you open the zip:
+
+          - Windows: \`copy /b pst_forever-hd-areas.zip.001+pst_forever-hd-areas.zip.002 pst_forever-hd-areas.zip\`
+          - Linux/macOS: \`cat pst_forever-hd-areas.zip.* > pst_forever-hd-areas.zip\`
+
+          Unzip into the game folder, the layout matches it.
+          NOTES
+          gh release create "${{ steps.tag.outputs.tag }}" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Assets ${{ steps.tag.outputs.tag }}" --notes-file notes.md
+
+  build:
+    needs: create-release
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: [lighting, hd-areas, hd-creatures, hd-effects, hd-portraits]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            packs/${{ matrix.pack }}
+            manifests/${{ matrix.pack }}.json
+            tools
+          sparse-checkout-cone-mode: false
+      - name: Build zip
+        run: python3 tools/build_zip.py --pack ${{ matrix.pack }} --split 1900
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ needs.create-release.outputs.tag }}" dist/* --repo "$GITHUB_REPOSITORY" --clobber

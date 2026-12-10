@@ -1,0 +1,2 @@
+# Never touch bytes: these are game files that get re-zipped.
+* -text -diff -merge
