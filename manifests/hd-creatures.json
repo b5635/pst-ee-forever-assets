@@ -1,10 +1,10 @@
 {
   "pack": "hd-creatures",
   "zip": "pst_forever-hd-creatures.zip",
-  "source": "PST EE Forever HD Creatures 27 1 2026-12-04T04-18Z SiD8svhPb.zip",
-  "count": 1153,
+  "source": "pst_forever-hd-creatures-v0.2.2.zip",
+  "count": 1158,
   "entries": [
-    {"n":"pst_forever/README_hd-creatures.txt","c":0,"t":[2026,12,3,18,7,58],"x":25165824,"s":719,"crc":1104563238},
+    {"n":"pst_forever/README_hd-creatures.txt","c":0,"t":[2026,12,14,13,52,42],"x":25165824,"s":719,"crc":2082038888},
     {"n":"pst_forever/assets/hires/sprites/CAT1ABSB.HDS","c":0,"t":[2026,12,3,2,15,28],"x":2176188416,"s":4525882,"crc":1780290100},
     {"n":"pst_forever/assets/hires/sprites/CAT1ACAB.HDS","c":0,"t":[2026,12,3,5,48,12],"x":2176188416,"s":2625679,"crc":1476977215},
     {"n":"pst_forever/assets/hires/sprites/CAT1ADVB.HDS","c":0,"t":[2026,12,3,5,49,34],"x":2176188416,"s":2254670,"crc":2146672821},
@@ -1156,6 +1156,11 @@
     {"n":"pst_forever/assets/hires/sprites/DWLKZMFB.HDS","c":0,"t":[2026,12,3,5,49,32],"x":2176188416,"s":2639208,"crc":2115706517},
     {"n":"pst_forever/assets/hires/sprites/DWLKZMMB.HDS","c":0,"t":[2026,12,3,5,51,42],"x":2176188416,"s":2693100,"crc":2019426383},
     {"n":"pst_forever/assets/hires/sprites/IGARM.HDS","c":0,"t":[2026,12,3,11,6,28],"x":2176188416,"s":3214833,"crc":628130837},
-    {"n":"pst_forever/assets/hires/sprites/IGARMB.HDS","c":0,"t":[2026,12,3,11,6,34],"x":2176188416,"s":3217078,"crc":2149748968}
+    {"n":"pst_forever/assets/hires/sprites/IGARMB.HDS","c":0,"t":[2026,12,3,11,6,34],"x":2176188416,"s":3217078,"crc":2149748968},
+    {"n":"pst_forever/assets/hires/sprites/WMTCOIN.HDS","c":0,"t":[2026,12,13,10,49,54],"x":2176188416,"s":5834,"crc":3142531404},
+    {"n":"pst_forever/assets/hires/sprites/WMTJEWL.HDS","c":0,"t":[2026,12,13,10,49,4],"x":2176188416,"s":12476,"crc":1966525045},
+    {"n":"pst_forever/assets/hires/sprites/WMTPOT.HDS","c":0,"t":[2026,12,14,13,9,18],"x":2176188416,"s":3038,"crc":1249119629},
+    {"n":"pst_forever/assets/hires/sprites/WMTREZR.HDS","c":0,"t":[2026,12,14,13,9,16],"x":2176188416,"s":12253,"crc":3394234869},
+    {"n":"pst_forever/assets/hires/sprites/WMTSCRL.HDS","c":0,"t":[2026,12,14,13,9,18],"x":2176188416,"s":6921,"crc":172461896}
   ]
 }
