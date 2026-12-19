@@ -70,6 +70,17 @@ jobs:
           - Linux/macOS: \`cat pst_forever-hd-areas.zip.* > pst_forever-hd-areas.zip\`
 
           Same for \`pst_forever-hd-creatures\`. Delete the parts afterwards if you like. On Nexus Mods these are single files.
+
+          ### Planescape Torment Encounters HD (only if you use that mod)
+
+          Two small extras for the Planescape Torment Encounters mod (random ambushes on Sigil's streets). Skip them if you don't have it.
+          Install that mod first, then unzip these into the game folder like the files above.
+
+          | File | What it is |
+          |---|---|
+          | \`pst_encounters-hd-areas.zip\` | HD versions of the mod's 10 ambush maps |
+          | \`pst_encounters-hd-creatures.zip\` | HD sprites for the mod's new creatures. Only some are done so far, the rest come in later releases |
+          | \`pst_encounters-lighting.zip\` | Depth maps so Forever's dynamic lighting shades the mod's new creatures (when this release has it) |
           NOTES
           DATE=$(date -u +%Y-%m-%d)
           gh release create "${{ steps.tag.outputs.tag }}" --repo "$GITHUB_REPOSITORY" \
@@ -81,7 +92,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pack: [lighting, hd-areas, hd-creatures, hd-effects, hd-portraits]
+        pack: [lighting, hd-areas, hd-creatures, hd-effects, hd-portraits, pst-encounters-hd-areas, pst-encounters-hd-creatures, pst-encounters-lighting]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,8 +103,12 @@ jobs:
             tools
           sparse-checkout-cone-mode: false
       - name: Build zip
-        run: python3 tools/build_zip.py --pack ${{ matrix.pack }} --split 1900
+        # a pack that has no manifest yet (nothing imported) makes no zip
+        run: |
+          mkdir -p dist
+          if [ -f "manifests/${{ matrix.pack }}.json" ]; then python3 tools/build_zip.py --pack ${{ matrix.pack }} --split 1900; fi
       - name: Upload to release
+        if: hashFiles('dist/*') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ needs.create-release.outputs.tag }}" dist/* --repo "$GITHUB_REPOSITORY" --clobber

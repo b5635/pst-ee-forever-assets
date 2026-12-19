@@ -65,6 +65,9 @@ def main():
     if not a.pack and not a.all:
         ap.error("--pack or --all")
     for p in (sorted(PACKS) if a.all else [a.pack]):
+        if a.all and not os.path.exists(os.path.join(MANIFEST_DIR, p + ".json")):
+            print(p + ": nothing imported yet, no zip")
+            continue
         build(p, a.out, a.split)
 
 

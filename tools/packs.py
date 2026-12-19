@@ -7,8 +7,12 @@ PACKS_DIR = os.path.join(ROOT, "packs")
 MANIFEST_DIR = os.path.join(ROOT, "manifests")
 DIST_DIR = os.path.join(ROOT, "dist")
 
-# pack name -> words that identify its zip by file name (lowercase, spaces and dashes ignored)
+# pack name -> words that identify its zip by file name (lowercase, spaces and dashes ignored).
+# The Planescape Torment Encounters packs come first: their names hold "hdareas" / "hdcreatures" too.
 PACKS = {
+    "pst-encounters-hd-areas": ["pstencounters", "hdareas"],
+    "pst-encounters-hd-creatures": ["pstencounters", "hdcreatures"],
+    "pst-encounters-lighting": ["pstencounters", "lighting"],
     "lighting": ["lighting"],
     "hd-areas": ["hdareas"],
     "hd-creatures": ["hdcreatures"],
@@ -25,5 +29,13 @@ def guess_pack(zip_name):
     return None
 
 
+# Packs of other mods keep their own zip names.
+ZIP_NAMES = {
+    "pst-encounters-hd-areas": "pst_encounters-hd-areas.zip",
+    "pst-encounters-hd-creatures": "pst_encounters-hd-creatures.zip",
+    "pst-encounters-lighting": "pst_encounters-lighting.zip",
+}
+
+
 def out_name(pack):
-    return "pst_forever-%s.zip" % pack
+    return ZIP_NAMES.get(pack, "pst_forever-%s.zip" % pack)
