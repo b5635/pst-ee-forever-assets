@@ -33,6 +33,7 @@ JOBS = [
     ("encounters-allowed", "PST Encounters: every allowed sprite (ported or not)", "regex on BAM names"),
     ("encounters-depth", "PST Encounters: sprite depth maps, for lighting (this PC only)", "regex on BAM names"),
     ("encounters-areas", "PST Encounters: ambush maps", "not used (it does every map without an x4 yet)"),
+    ("encounters-lighting", "PST Encounters: ambush map lighting (this PC only)", "area names, comma separated"),
 ]
 JOB_TITLES = {k: t for k, t, _ in JOBS}
 FARM_KINDS = {"forever-creatures": "sprites", "forever-effects": "effects", "forever-anims": "anims"}
@@ -51,7 +52,7 @@ def missing_plan(items, ws, build, every_allowed):
         steps += st
         what.append("PST Forever farm (" + ", ".join(kinds) + "): " + ", ".join(f"{left[k]} {k[8:]}" for k in FARM_KINDS if left.get(k)))
     enc = ["encounters-areas"] + (["encounters-allowed"] if every_allowed else ["encounters-creatures"])
-    for k in ["forever-areas", "forever-portraits"] + enc + ["encounters-depth"]:
+    for k in ["forever-areas", "forever-portraits"] + enc + ["encounters-depth", "encounters-lighting"]:
         n = left.get(k, 0) + (left.get("encounters-creatures", 0) if k == "encounters-allowed" else 0)
         if n:
             steps += job_plan(k, "", build, ws, every_allowed)[0]
@@ -104,6 +105,11 @@ def job_plan(key, only, build, ws, every_allowed=False):
         argv = [dp, "-I", L, "enc-depth"] + (["--all"] if every_allowed else []) + (["--only", only] if only else [])
         return [one("depth", argv, p["mapgen"])], None, [sys.executable, "-I", os.path.join(HERE, "catalog.py"), "--list",
                                                           "encounters-depth", "--status", "todo"]
+    if key == "encounters-lighting":
+        dp = settings.get("DEPTH_PYTHON") or hp
+        argv = [dp, "-I", os.path.join(HERE, "enc_lighting.py")] + (["--only", only] if only else [])
+        return [one("lighting", argv, HERE)], None, [sys.executable, "-I", os.path.join(HERE, "catalog.py"), "--list",
+                                                      "encounters-lighting", "--status", "todo"]
     if key == "encounters-areas":
         servers = ",".join(f"{w.url}={w.grid}" for w in ws)
         steps = [one("maps", [hp, "-I", os.path.join(p["mapgen"], "hd_batch.py"), "--servers", servers], p["mapgen"])]
@@ -730,7 +736,8 @@ def window():
         p = paths()
         zips = [os.path.join(p["dist"], n) for n in ("pst_encounters-hd-areas.zip", "pst_encounters-hd-creatures.zip")]
         steps = [[("hd_pack", [p["hp"], "-I", os.path.join(p["mapgen"], "hd_pack.py")] + (["--allow-missing"] if allow.get() else []), p["mapgen"])]]
-        run("Encounters: build and import both zips", steps + imp_step(zips), then="catalog")
+        stash = [[("stash", [py, "-I", os.path.join(HERE, "enc_stash.py")], ROOT)]]
+        run("Encounters: build and import both zips", steps + imp_step(zips) + stash, then="catalog")
 
     def import_folder():
         d = filedialog.askdirectory(title="Folder with the new zips")
@@ -749,20 +756,39 @@ def window():
         else:
             messagebox.showerror("Forever", f"{bat} isn't there. Check FOREVER_REPO in .env.")
 
+    def forever_lighting():
+        fr = settings.get("FOREVER_REPO", "")
+        tool = os.path.join(fr, "tools", "pack_release.py")
+        if not os.path.exists(tool):
+            return messagebox.showerror("Forever", f"{tool} isn't there. Check FOREVER_REPO in .env.")
+        v = "v0.0.0"
+        for line in open(os.path.join(fr, "CHANGELOG.md"), encoding="utf-8"):
+            m = re.match(r"^## (v\d+\.\d+\.\d+)\b", line)
+            if m:
+                v = m.group(1)
+                break
+        out = os.path.join(ROOT, ".cache", "forever_pack")
+        z = os.path.join(out, f"pst_forever-lighting-{v}.zip")
+        run("Forever lighting zip", [[("pack", [py, "-I", tool, "--version", v, "--only", "lighting", "--out", out], fr)]] + imp_step([z]),
+            then="catalog")
+
     def push():
-        if messagebox.askyesno("Push", "Commit everything new in packs/ and manifests/ and push it to GitHub in batches?\n\n"
+        if messagebox.askyesno("Push", "Commit everything new in packs/, manifests/ and stash/ and push it to GitHub in batches?\n\n"
                                "The last push starts the release build, which publishes all the zips."):
             run("push", [[("", [py, "-I", os.path.join(HERE, "push_batches.py")], ROOT)]])
 
     rows = [
         ("Encounters: build both zips and import them", enc_zips,
-         "Runs the mod's hd_pack.py (only the maps and creatures the mod really uses), then imports both zips into packs/."),
+         "Runs the mod's hd_pack.py (only the maps and creatures the mod really uses), then imports both zips into packs/.\n"
+         "Sprites that were upscaled but aren't used yet go to stash/: kept in the repo, never in a zip."),
         (None, None, None),
         ("Encounters: build the lighting zip and import it", lambda: run("Encounters lighting zip", [[("", [py, "-I", os.path.join(HERE, "enc_lighting_zip.py"), "--import"], ROOT)]], then="catalog"),
-         "Depth maps of the creatures the mod uses (and area lighting maps, once there are any) into pst_encounters-lighting.zip."),
+         "Depth maps of the creatures the mod uses and the ambush maps' lighting into pst_encounters-lighting.zip."),
+        ("Forever: build the Lighting zip and import it", forever_lighting,
+         "Forever's pack_release.py for its Lighting zip only (area lighting, sprite depth, vfx tables), then imports it."),
         ("Forever: open its pack window", forever_pack, "Forever's own pack_release.bat. It writes the zips into its build\\package folder."),
         ("Import zips from a folder...", import_folder, "Any pack zip: Forever's, or the Encounters ones. Unchanged files are left alone.\n"
-         "The catalog's \"Other game files no download has\" lists Forever files that need a newer Lighting zip from its pack window."),
+         "The catalog's \"Other game files no download has\" lists Forever files that need a newer Lighting zip."),
         ("Rebuild all zips here (check)", lambda: run("build zips", [[("", [py, "-I", os.path.join(HERE, "build_zip.py"), "--all", "--split", "1900"], ROOT)]]),
          "What the GitHub release does, into dist\\. Every file is checked against its CRC."),
         ("Show what would be pushed", lambda: run("push plan", [[("", [py, "-I", os.path.join(HERE, "push_batches.py"), "--dry-run"], ROOT)]]),

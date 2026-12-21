@@ -13,7 +13,8 @@ downloads on every push.
 | `packs/hd-portraits` | `pst_forever-hd-portraits.zip` | HD portraits and paperdolls |
 | `packs/pst-encounters-hd-areas` | `pst_encounters-hd-areas.zip` | Planescape Torment Encounters mod: HD ambush maps |
 | `packs/pst-encounters-hd-creatures` | `pst_encounters-hd-creatures.zip` | Planescape Torment Encounters mod: HD sprites of its new creatures |
-| `packs/pst-encounters-lighting` | `pst_encounters-lighting.zip` | Planescape Torment Encounters mod: depth maps of its new creatures for Forever's lighting (no zip until something is imported) |
+| `packs/pst-encounters-lighting` | `pst_encounters-lighting.zip` | Planescape Torment Encounters mod: depth maps of its new creatures and lighting of its ambush maps, for Forever's lighting |
+| `stash/pst-encounters-hd-sprites` | (none) | Encounters HD sprites that are upscaled but not used by the mod yet. Kept so the GPU time isn't lost; never packed |
 
 Each zip unzips into the game folder: `packs/<name>/pst_forever/...` is `<game>\pst_forever\...`.
 `manifests/<name>.json` keeps the zip's file order, stored/deflated choice, dates and CRCs, so the rebuilt
@@ -87,8 +88,11 @@ Paths and PCs live in `.env`, which isn't committed because it differs per PC. C
 values) to `.env` and change what's different. The window saves PC changes into `.env` itself.
 Besides HD art the catalog checks lighting data: Forever's area lighting maps and sprite depth maps, game files that no
 download has, and for the Encounters mod the depth maps of its creatures (`launch.py enc-depth`, run with `DEPTH_PYTHON`) and
-lighting maps for its ambush maps. Nothing makes those last ones yet: GemRB's `scenegen.py` only reads palette tilesets.
+lighting maps for its ambush maps (`enc_lighting.py`, also with `DEPTH_PYTHON`). That one runs GemRB's `scenegen.py`
+on the mod's loose area files and decodes their PVRZ tilesets itself, since scenegen only reads palette ones.
 The upscalers run with `HIRES_PYTHON` (they need numpy, scipy and Pillow). The catalog and the window only need plain Python.
+Building the Encounters .HDS files is CPU work and runs on several cores at low priority. `BUILD_CPU_PCT` (default 60)
+sets how much of the CPU it may use, and it starts fewer workers when memory is short (one per 1.5 GB free).
 
 ## Tools
 
@@ -103,7 +107,9 @@ The upscalers run with `HIRES_PYTHON` (they need numpy, scipy and Pillow). The c
 | `tools/settings.py` | reads `.env` on top of `.env.sample` |
 | `tools/enc_allowed.py` | the Encounters mod's allowed BG2/IWD sprites, as BAMs to upscale |
 | `tools/monitor.py` | reads job output and each PC's ComfyUI for the Progress tab |
-| `tools/enc_lighting_zip.py [--import]` | `pst_encounters-lighting.zip` from the depth maps of the creatures the mod uses |
+| `tools/enc_stash.py [--dry-run]` | copies upscaled Encounters sprites the mod doesn't use yet to `stash/`, which is in the repo but in no zip |
+| `tools/enc_lighting.py [--only AR9501,..]` | lighting maps of the ambush maps with GemRB's scenegen (run with `DEPTH_PYTHON`) |
+| `tools/enc_lighting_zip.py [--import]` | `pst_encounters-lighting.zip` from the depth maps of the creatures the mod uses and the ambush maps' lighting |
 | `tools/preview.py CATEGORY NAME OUT` | old and new picture of one item (the window's preview) |
 
 `.gitattributes` turns off every line-ending and diff conversion. Do not change it: it would corrupt the binaries.

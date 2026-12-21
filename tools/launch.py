@@ -39,7 +39,7 @@ def mapgen():
     return d
 
 
-def allow_all(H):
+def allow_all(H, quiet=False):
     """hd_sprites over the mod's ports plus every allowed BG2/IWD sprite (enc_allowed.py): names, BAM loading and the split
     creatures see both. Built .HDS files go to the same out folder; hd_pack.py still packs only what the mod uses."""
     import re
@@ -68,7 +68,15 @@ def allow_all(H):
 
     H.names, H.load_bam, H.families = names, load_bam, families
     S.load_bam = load_bam
-    print(f"all allowed sprites: {len(keep)} BAMs besides the mod's ports", flush=True)
+    if not quiet:
+        print(f"all allowed sprites: {len(keep)} BAMs besides the mod's ports", flush=True)
+
+
+def _allow_all_in_worker():
+    """hd_sprites' build workers are fresh processes: patch their copy of the module the same way."""
+    mapgen()
+    import hd_sprites as H
+    allow_all(H, quiet=True)
 
 
 def enc_sprites(args):
@@ -78,6 +86,8 @@ def enc_sprites(args):
     if "--all" in args:
         args = [a for a in args if a != "--all"]
         allow_all(H)
+        H.POOL_INIT = _allow_all_in_worker
+    os.environ["BUILD_CPU_PCT"] = settings.get("BUILD_CPU_PCT") or "60"
     H.CAP.update({w.host: w.max_px for w in settings.workers() if w.max_px})
     ap = argparse.ArgumentParser(prog="launch.py enc-sprites")  # the same arguments as hd_sprites.py's own
     ap.add_argument("cmd", choices=["status", "up", "build", "stitch", "farm"])

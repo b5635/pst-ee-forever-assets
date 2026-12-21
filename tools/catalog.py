@@ -336,8 +336,8 @@ def encounters_depth(c):
 
 
 def encounters_lighting(c):
-    """Forever's lighting maps of the ambush maps. Made by GemRB's tools/lighting/scenegen.py for PST's own areas; it reads
-    palette tilesets, and the mod's maps are PVRZ ones, so there is no generator for them yet."""
+    """Forever's lighting maps of the ambush maps: GemRB's tools/lighting/scenegen.py through enc_lighting.py, which feeds it
+    the mod's loose area files and decodes their PVRZ tilesets."""
     (mapset,) = _mapgen_import(c, "mapset")
     out = []
     for m in mapset.maps():
@@ -346,7 +346,7 @@ def encounters_lighting(c):
         built = os.path.join(d, "height.bin") if all(os.path.exists(os.path.join(d, f)) for f in ("lights.txt", "height.bin", "normal.bin", "ao.bin")) else None
         st = status_of(packed_file("pst-encounters-lighting", f"pst_forever/assets/lighting/{ar}/height.bin"), built)
         out.append(item("encounters-lighting", "Ambush maps", ar, st,
-                        "" if st[0] != "todo" else "no generator for the mod's maps yet (GemRB scenegen reads palette tilesets only)"))
+                        ""))
     return out
 
 
@@ -361,7 +361,9 @@ def encounters_allowed(c):
         built = os.path.join(sp, "out", b + ".HDS")
         st = status_of(None, built if os.path.isfile(built) else None, b in clips)
         if st[0] == "built":
-            st = ("built", "upscaled; packed once the mod uses it")
+            kept = os.path.join(ROOT, "stash", "pst-encounters-hd-sprites", b + ".HDS")
+            kept = os.path.isfile(kept) and os.path.getsize(kept) == os.path.getsize(built)
+            st = ("built", ("kept in stash/ (in the repo); " if kept else "not in the repo yet (enc_stash.py); ") + "packed once the mod uses it")
         out.append(item("encounters-allowed", f"{info['card']} [{info['prefix']}]", b, st))
     return out
 
