@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual enhancements — PST-EE-Forever-Assets</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23100e0c'/%3E%3Cpath d='M16 5l9 6v10l-9 6-9-6V11z' fill='none' stroke='%23c39a5e' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/data/gallery.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><b>PST-EE-Forever-Assets</b><small>Planescape: Torment · Enhanced Edition</small></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="compare.html">Before / After</a>
+      <a href="creatures.html">Creatures</a>
+      <a href="environments.html">Environments</a>
+      <a href="animations.html">Animations</a>
+      <a href="enhancements.html" aria-current="page">Enhancements</a>
+      <a href="about.html">About</a>
+      <a class="gh" href="https://github.com/b5635/pst-ee-forever-assets" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="block">
+    <div class="wrap">
+      <p class="kicker">Visual enhancements</p>
+      <h2>More than pictures: the data the enhancements run on.</h2>
+      <div class="rule"></div>
+      <p class="lede">The repository carries four kinds of files. Two are pictures (the packs above);
+        two are data the engine reads at runtime. This page lists what is where, and what each kind does.</p>
+
+      <h3 style="margin-top:40px">Lighting and depth data</h3>
+      <div class="prose">
+        <p><code>packs/lighting</code> holds the lighting the enhancements draw with: a lighting map for
+          each of the 123 areas, and a depth map for each of the 1,154 creature sprites, so light falls
+          on a sprite the way it falls on the ground under it. Height, normal and ambient-occlusion
+          maps travel as one compressed stream per area. None of these files exists in any other
+          download; the mod reads them from <code>pst_forever/assets/lighting</code>.</p>
+        <p>The same holds for the companion mod: <code>packs/pst-encounters-lighting</code> carries depth
+          maps of its creatures and lighting maps of its ambush maps, for Forever's lighting.</p>
+      </div>
+
+      <h3 style="margin-top:40px">Paperdolls and the smooth faces</h3>
+      <div class="prose">
+        <p>The portrait pack does three things at once, per its own readme: the character-sheet portraits
+          go from 150x150 to 600x600, the inventory paperdolls are redrawn over a sharp background, and
+          the bottom-bar faces come out three times the size. With the mod's smoothing on, the faces run
+          at up to 60 frames a second where the game had about 15; the loops on the
+          <a href="animations.html">animations</a> page show the cycle.</p>
+      </div>
+
+      <h3 style="margin-top:40px">Spell effects and area animations</h3>
+      <div class="prose">
+        <p><code>packs/hd-effects</code> is 237 spell effects and 107 area animations: the flames, sparks,
+          blood and torment-pipe steam the world draws, rebuilt at x4. They are drawn additively in game;
+          the gallery shows them on a dark ground.</p>
+      </div>
+
+      <h3 style="margin-top:40px">The Encounters companion mod</h3>
+      <div class="prose">
+        <p>Three packs belong to a separate mod — random, BG2-style ambushes on Sigil's streets — not to
+          Forever: <code>pst-encounters-hd-areas</code> (10 ambush maps at x4),
+          <code>pst-encounters-hd-creatures</code> (HD sprites of the creatures the mod ports from
+          BG2/IWD) and <code>pst-encounters-lighting</code> (their depth and lighting). A stash
+          (<code>stash/pst-encounters-hd-sprites</code>) keeps 1,509 upscaled sprites the mod does not
+          use yet; they are in the repository but in no zip.</p>
+      </div>
+
+      <h3 style="margin-top:40px">What is catalogued, and what is not</h3>
+      <table class="data">
+        <tr><th>Category</th><th>Files</th><th>Status in the catalog</th></tr>
+        <tr><td>HD areas</td><td>123 tilesets</td><td>all packed</td></tr>
+        <tr><td>HD creatures</td><td>1,157 sprites</td><td>all packed</td></tr>
+        <tr><td>HD spell effects</td><td>237</td><td>all packed</td></tr>
+        <tr><td>HD area animations</td><td>107</td><td>all packed</td></tr>
+        <tr><td>HD portraits</td><td>38 (portraits, paperdolls, faces)</td><td>all packed</td></tr>
+        <tr><td>Area lighting maps</td><td>123</td><td>all packed</td></tr>
+        <tr><td>Sprite depth maps</td><td>1,154</td><td>all packed</td></tr>
+        <tr><td>Encounters ambush maps</td><td>10</td><td>all packed</td></tr>
+        <tr><td>Encounters ported creatures</td><td>509</td><td>497 packed, 12 skipped</td></tr>
+        <tr><td>Encounters upscaled, not ported</td><td>1,509</td><td>in the stash, in no zip</td></tr>
+      </table>
+      <p class="small muted">Counts from <code>catalog/CATALOG.md</code>, regenerated by <code>catalog.bat</code>;
+        the same table exists as <code>catalog.json</code> and <code>catalog.csv</code>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><a href="https://github.com/b5635/pst-ee-forever-assets" rel="noopener">github.com/b5635/pst-ee-forever-assets</a></div>
+    <div class="small">Pictures derive from <em>Planescape: Torment</em> (Enhanced Edition); art © its rights holders.</div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -4,21 +4,106 @@ The big art and data files for [PST EE Forever](https://www.nexusmods.com/planes
 kept as plain files so they can live in git. A GitHub Action zips them back into the
 downloads on every push.
 
-| Pack folder | Zip | Needs |
-|---|---|---|
-| `packs/lighting` | `pst_forever-lighting.zip` | Dynamic lighting maps |
-| `packs/hd-areas` | `pst_forever-hd-areas.zip` | HD areas (split in two parts) |
-| `packs/hd-creatures` | `pst_forever-hd-creatures.zip` | HD creature sprites (split in two parts) |
-| `packs/hd-effects` | `pst_forever-hd-effects.zip` | HD spell effects and area animations |
-| `packs/hd-portraits` | `pst_forever-hd-portraits.zip` | HD portraits and paperdolls |
-| `packs/pst-encounters-hd-areas` | `pst_encounters-hd-areas.zip` | Planescape Torment Encounters mod: HD ambush maps |
-| `packs/pst-encounters-hd-creatures` | `pst_encounters-hd-creatures.zip` | Planescape Torment Encounters mod: HD sprites of its new creatures |
-| `packs/pst-encounters-lighting` | `pst_encounters-lighting.zip` | Planescape Torment Encounters mod: depth maps of its new creatures and lighting of its ambush maps, for Forever's lighting |
-| `stash/pst-encounters-hd-sprites` | (none) | Encounters HD sprites that are upscaled but not used by the mod yet. Kept so the GPU time isn't lost; never packed |
+**Showcase & documentation site:** <https://b5635.github.io/pst-ee-forever-assets/>
+(published from this repository's `docs/` folder; see [the website](#the-website) below)
+
+![The showcase site: hero area picture, before/after sliders and sprite strips](docs/assets/img/site-preview.jpg)
+
+The site is a static archive of what the packs contain: every picture below was rendered from the
+repository's own files by [`tools/site/render.py`](docs/ADD_ASSETS.md), the "original" side read from the
+game's own files. Nothing on it is hand-edited.
+
+## Asset categories
+
+| Pack folder | Zip | What it is | Needs |
+|---|---|---|---|
+| `packs/lighting` | `pst_forever-lighting.zip` | Lighting maps of all 123 areas and depth maps of 1,154 creature sprites, plus height/normal/AO streams | Dynamic lighting |
+| `packs/hd-areas` | `pst_forever-hd-areas.zip` | All 123 area tilesets at x4, doors included | HD areas (split in two parts) |
+| `packs/hd-creatures` | `pst_forever-hd-creatures.zip` | 1,157 creature sprites at x4 | HD creature sprites (split in two parts) |
+| `packs/hd-effects` | `pst_forever-hd-effects.zip` | 237 spell effects and 107 area animations at x4 | HD spell effects and area animations |
+| `packs/hd-portraits` | `pst_forever-hd-portraits.zip` | Portraits 600x600 (was 150x150), paperdolls redrawn, faces 3x and smoother | HD portraits and paperdolls |
+| `packs/pst-encounters-hd-areas` | `pst_encounters-hd-areas.zip` | Planescape Torment Encounters mod: HD ambush maps | Encounters mod |
+| `packs/pst-encounters-hd-creatures` | `pst_encounters-hd-creatures.zip` | Planescape Torment Encounters mod: HD sprites of its new creatures | Encounters mod |
+| `packs/pst-encounters-lighting` | `pst_encounters-lighting.zip` | Encounters mod: depth maps of its creatures and lighting of its ambush maps, for Forever's lighting | Encounters mod |
+| `stash/pst-encounters-hd-sprites` | (none) | Encounters HD sprites upscaled but not used by the mod yet. Kept so the GPU time isn't lost; never packed | — |
 
 Each zip unzips into the game folder: `packs/<name>/pst_forever/...` is `<game>\pst_forever\...`.
 `manifests/<name>.json` keeps the zip's file order, stored/deflated choice, dates and CRCs, so the rebuilt
 zip holds the same files as the original. (The bytes of the zip file itself can differ.)
+
+Counts per category, and what is still missing, are in `catalog/CATALOG.md` (regenerate with `catalog.bat`).
+
+## Before and after
+
+The site's [before/after page](https://b5635.github.io/pst-ee-forever-assets/compare.html) pairs every
+rebuilt file with the game's own: a rebuilt sprite against the BAM it was rebuilt from, a tileset against
+the area it replaces. Nothing is paired by filename alone. Two examples from this repository:
+
+| Original (game's files) | Rebuilt (this repository) |
+|---|---|
+| ![Abishai, original](docs/assets/img/sprites/cat1absb_van.png) | ![Abishai, rebuilt](docs/assets/img/sprites/cat1absb_hd.png) |
+| ![Annah, original](docs/assets/img/sprites/dat1annb_van.png) | ![Annah, rebuilt](docs/assets/img/sprites/dat1annb_hd.png) |
+| ![Morte portrait, original](docs/assets/img/portraits/stpmrt_van.png) | ![Morte portrait, rebuilt](docs/assets/img/portraits/stpmrt_hd.png) |
+| ![Area AR0100, original tileset](docs/assets/img/areas/ar0100_van.jpg) | ![Area AR0100, rebuilt tileset](docs/assets/img/areas/ar0100_hd.jpg) |
+
+The area pair above is the whole 42x30-cell map of the first area in the game, left at the game's 64-pixel
+tiles, right at the pack's 256-pixel tiles; the site lets you slide, zoom and go fullscreen on all 110 entries.
+
+## In motion
+
+Spell effects and area animations, first cycle of the rebuilt file (they are drawn additively in game; here
+they sit on a dark ground):
+
+![Fire burst, rebuilt loop](docs/assets/img/effects/s056frbl.gif)
+![Ice burst, rebuilt loop](docs/assets/img/effects/s056icbl.gif)
+![Anger spell, rebuilt loop](docs/assets/img/effects/s001angr.gif)
+
+The bottom-bar faces run at up to 60 frames a second where the game had about 15;
+[`animations.html`](https://b5635.github.io/pst-ee-forever-assets/animations.html) on the site shows them
+beside the game's own cycles.
+
+## The website
+
+`docs/` is a static site: plain HTML, CSS and JavaScript, no build step, published by GitHub Pages from the
+`main` branch (Settings → Pages → *Deploy from a branch* → `main`, folder `/docs`). Pages:
+
+| Page | What it does |
+|---|---|
+| `index.html` | Hero, featured comparisons, party, animations, environments |
+| `gallery.html` | Every rendered picture, filterable by category and by letter range (A–F, G–M, N–S, T–Z), lightbox with zoom and fullscreen |
+| `compare.html` | Draggable before/after sliders; side-by-side and zoom on every card |
+| `creatures.html` | Party and creature sprites, original beside rebuilt |
+| `environments.html` | A curated sample of area types — Sigil, Curst, the Mortuary, indoors and outdoors — at full resolution, with comparisons |
+| `animations.html` | Spell effects, area animations and faces as loops |
+| `enhancements.html` | Lighting/depth data, paperdolls, smooth faces, the Encounters packs |
+| `about.html` | What the project is, how the files are built, credits, licensing |
+
+The pictures live in `docs/assets/img/`, the catalogue of them in `docs/assets/data/gallery.json`
+(`name`, `category`, `description`, original/enhanced paths, animation, tags, source, order). The same
+data is committed as `gallery.js`, which the pages load directly, so the site also works opened straight
+from disk.
+[`docs/ADD_ASSETS.md`](docs/ADD_ASSETS.md) explains how to add pictures and entries;
+`tools/site/render.py` renders them from the packs and writes the manifest;
+`tools/site/check_refs.py` (run by the *Site QA* workflow on every push that touches `docs/`) fails the
+build if any referenced picture is missing.
+
+Render them yourself, if you have the mod's repository and the game:
+
+```
+D:\hires\venv\Scripts\python.exe -I tools/site/render.py all
+```
+
+## Repository layout
+
+```
+packs/       the game files, as the zips hold them (pst_forever/... trees)
+manifests/   one json per pack: the zip's file order, dates and CRCs
+catalog/     CATALOG.md / .json / .csv: what is upscaled and what isn't
+stash/       upscaled sprites in no zip (kept, not packed)
+tools/       import, pack, batch-push, catalog, the window, the site renderer
+docs/        the website (published by GitHub Pages) and its pictures
+.github/     the two workflows: Build release zips, Site QA
+```
 
 ## Releases
 
@@ -111,8 +196,26 @@ sets how much of the CPU it may use, and it starts fewer workers when memory is 
 | `tools/enc_lighting.py [--only AR9501,..]` | lighting maps of the ambush maps with GemRB's scenegen (run with `DEPTH_PYTHON`) |
 | `tools/enc_lighting_zip.py [--import]` | `pst_encounters-lighting.zip` from the depth maps of the creatures the mod uses and the ambush maps' lighting |
 | `tools/preview.py CATEGORY NAME OUT` | old and new picture of one item (the window's preview) |
+| `tools/site/render.py SUBCOMMAND` | the website's pictures: `portraits`, `faces`, `sprites`, `effects`, `anims`, `areas`, `encounters`, `manifest`, `all` |
+| `tools/site/check_refs.py` | fails if any picture the site or the manifest names is missing |
 
 `.gitattributes` turns off every line-ending and diff conversion. Do not change it: it would corrupt the binaries.
 Keep `core.autocrlf=false` here.
 
 The Nexus Mods page stays the place players download from; the releases here are a mirror and a history.
+
+## Credits and licensing
+
+- **PST EE Forever** and the **Planescape Torment Encounters** mod belong to their author; the Nexus page linked
+  above is the mod's home.
+- The graphical assets are the game's own art, upscaled with an AI model (SeedVR2) across a farm of PCs; the
+  lighting and depth data are built with the mod's own tools and GemRB's scenegen. *Planescape: Torment* and its
+  Enhanced Edition belong to their rights holders; the pictures here document the mod and are distributed with it,
+  for people who own the game. Nothing here claims the game's art is free to redistribute.
+- The scripts and tools in this repository are **GPL-2.0-or-later**.
+
+## Links
+
+- This repository: <https://github.com/b5635/pst-ee-forever-assets>
+- The showcase site: <https://b5635.github.io/pst-ee-forever-assets/>
+- PST EE Forever on Nexus Mods: <https://www.nexusmods.com/planescapetormentenhancededition/mods/27>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — PST-EE-Forever-Assets</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23100e0c'/%3E%3Cpath d='M16 5l9 6v10l-9 6-9-6V11z' fill='none' stroke='%23c39a5e' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/data/gallery.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><b>PST-EE-Forever-Assets</b><small>Planescape: Torment · Enhanced Edition</small></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="compare.html">Before / After</a>
+      <a href="creatures.html">Creatures</a>
+      <a href="environments.html">Environments</a>
+      <a href="animations.html">Animations</a>
+      <a href="enhancements.html">Enhancements</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a class="gh" href="https://github.com/b5635/pst-ee-forever-assets" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="block">
+    <div class="wrap">
+      <p class="kicker">About</p>
+      <h1 style="font-size:clamp(28px,4vw,44px)">An archive that happens to be a mod's download.</h1>
+      <div class="rule"></div>
+      <div class="prose">
+        <p>This repository is the big art and data files of
+          <a href="https://www.nexusmods.com/planescapetormentenhancededition/mods/27" rel="noopener">PST EE Forever</a>,
+          a restoration mod for <em>Planescape: Torment: Enhanced Edition</em>, kept as plain files so they
+          can live in git. A GitHub Action zips them back into the downloads on every push; the releases
+          published here are a mirror and a history, while Nexus Mods stays the place players download from.</p>
+
+        <h3 style="margin-top:36px">Goals</h3>
+        <ul>
+          <li>Keep every binary versioned: no single opaque blob a change cannot be diffed against.</li>
+          <li>Rebuild the game's own art at four times the resolution — areas, creatures, effects, portraits —
+            and ship the lighting and depth data the enhancements run on.</li>
+          <li>Make the rebuilt zips reproducible: <code>manifests/&lt;pack&gt;.json</code> keeps each zip's file
+            order, stored/deflated choice, dates and CRCs, so a rebuilt zip holds the same files as the
+            original even if the bytes of the zip itself differ.</li>
+        </ul>
+
+        <h3 style="margin-top:36px">How the files are built</h3>
+        <p>The pictures are the game's own art run through an upscaling model (SeedVR2) across a small farm
+          of PCs, then packed into the engine's formats:</p>
+        <ul>
+          <li><code>.HDS</code> — rebuilt sprites: a header and a frame table, and per frame a compressed
+            stream holding the x4 picture as DXT5 blocks plus the x1 picture the shader low-passes, and for
+            recoloured creatures a palette-block map.</li>
+          <li><code>.PVRZ</code> + <code>.TIS</code> — area tilesets: tile pages compressed as PVR v3
+            (DXT1/DXT5), indexed by a tile table of 256-pixel tiles.</li>
+          <li><code>.MOS</code> / <code>.BAM</code> V2 — portraits, paperdolls and faces as block tables
+            over PVRZ pages.</li>
+          <li><code>.DEP</code>, <code>.HDM</code> and the height/normal/AO <code>.bin</code> streams — the
+            lighting and depth data.</li>
+        </ul>
+        <p>Streams are zstd (older files zlib); <code>tools/packing.py</code> in the mod's own repository
+          repacks them and proves the repack equal before it replaces a file. Lighting maps for the ambush
+          maps come from GemRB's scenery generator; sprite depth maps are built by the mod's depth tools.</p>
+
+        <h3 style="margin-top:36px">This website</h3>
+        <p>Everything you see here was rendered from the packs in this repository by
+          <code>tools/site/render.py</code>: the HD frames decoded straight out of the <code>.HDS</code> and
+          <code>.PVRZ</code> files, the original side read from the game's own files, and — for the HD
+          frames — the engine's own display clean-up emulated so the pictures read the way the game
+          draws them. The gallery reads <code>docs/assets/data/gallery.js</code>, which the same script
+          writes alongside <code>gallery.json</code>. No picture on this site
+          is hand-edited; none of the repository's assets were modified to make it.</p>
+
+        <h3 style="margin-top:36px">Credits</h3>
+        <ul>
+          <li><a href="https://www.nexusmods.com/planescapetormentenhancededition/mods/27" rel="noopener">PST EE Forever</a> — the mod these files belong to.</li>
+          <li>The SeedVR2 upscaling model and the ComfyUI farm tooling behind the rebuilds.</li>
+          <li>GemRB, for the scenery and lighting generators the data packs use.</li>
+          <li>The tools in <code>tools/</code> of this repository: import, pack, batch-push, catalog, the
+            upscaling window, and the site renderer.</li>
+        </ul>
+
+        <h3 style="margin-top:36px">Licensing</h3>
+        <p>The scripts and tools here carry the GPL-2.0-or-later header. The graphical assets derive from
+          <em>Planescape: Torment: Enhanced Edition</em>, whose art and code belong to their rights holders;
+          they are shown on this site for documentation and are distributed as part of the mod's downloads,
+          intended for people who own the game. Nothing here claims the game's art is free to redistribute.</p>
+
+        <h3 style="margin-top:36px">Links</h3>
+        <ul>
+          <li><a href="https://github.com/b5635/pst-ee-forever-assets" rel="noopener">This repository on GitHub</a></li>
+          <li><a href="https://www.nexusmods.com/planescapetormentenhancededition/mods/27" rel="noopener">PST EE Forever on Nexus Mods</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><a href="https://github.com/b5635/pst-ee-forever-assets" rel="noopener">github.com/b5635/pst-ee-forever-assets</a></div>
+    <div class="small">Pictures derive from <em>Planescape: Torment</em> (Enhanced Edition); art © its rights holders.</div>
+  </div>
+</footer>
+
+</body>
+</html>
