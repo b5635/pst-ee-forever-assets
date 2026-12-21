@@ -1,0 +1,4 @@
+# GemRB baked scene lights
+version 1
+size 1280 960
+key 0.9707 0.2401 0.4587 1.0911 0.9954 0.7848
