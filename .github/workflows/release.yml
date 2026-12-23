@@ -1,7 +1,7 @@
 name: Build release zips
 
 # Any push that touches the assets rebuilds the zips, makes the half-size (x2) ones from the x4 art, and
-# publishes them all as one release.
+# publishes them all as one release. It stays a draft until every zip is uploaded, so players never see half of one.
 # Commits marked [skip ci] (the middle batches of a big upload) do not start it.
 on:
   push:
@@ -99,7 +99,7 @@ jobs:
           | \`pst_encounters-lighting.zip\` | Depth maps so Forever's dynamic lighting shades the mod's new creatures (when this release has it) |
           NOTES
           DATE=$(date -u +%Y-%m-%d)
-          gh release create "${{ steps.tag.outputs.tag }}" --repo "$GITHUB_REPOSITORY" \
+          gh release create "${{ steps.tag.outputs.tag }}" --draft --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --title "HD art and lighting downloads, $DATE (build ${GITHUB_SHA::7})" --notes-file notes.md
 
   build:
@@ -127,7 +127,15 @@ jobs:
         if: hashFiles('dist/*') != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ needs.create-release.outputs.tag }}" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+        run: |
+          for f in dist/*; do
+            for try in 1 2 3 4; do
+              if gh release upload "${{ needs.create-release.outputs.tag }}" "$f" --repo "$GITHUB_REPOSITORY" --clobber; then continue 2; fi
+              echo "upload of $f failed (try $try)"
+              sleep 30
+            done
+            exit 1
+          done
 
   # The half-size (x2) zips, made here from the x4 art in packs/.
   build-x2:
@@ -157,4 +165,21 @@ jobs:
       - name: Upload to release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ needs.create-release.outputs.tag }}" dist/*-x2.zip* --repo "$GITHUB_REPOSITORY" --clobber
+        run: |
+          for f in dist/*-x2.zip*; do
+            for try in 1 2 3 4; do
+              if gh release upload "${{ needs.create-release.outputs.tag }}" "$f" --repo "$GITHUB_REPOSITORY" --clobber; then continue 2; fi
+              echo "upload of $f failed (try $try)"
+              sleep 30
+            done
+            exit 1
+          done
+
+  # Every zip is up: make the release public. If a job failed, "Re-run failed jobs" finishes it.
+  publish:
+    needs: [create-release, build, build-x2]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "${{ needs.create-release.outputs.tag }}" --repo "$GITHUB_REPOSITORY" --draft=false --latest
