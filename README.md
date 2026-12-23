@@ -123,6 +123,18 @@ The unzipped x2 files are in `packs-x2/`. The release workflow doesn't read that
 `packs/` on every build, so they always match the x4 art. Run the script again and copy the result over if you want
 `packs-x2/` to catch up after an art change.
 
+## Lighting maps without stripes
+
+`tools/smooth_heights.py` takes the vertical stripes out of the wall heights in the lighting pack. The maps in `packs/lighting`
+and `packs/pst-encounters-lighting` are already done. New or regenerated ones need it once, and running it again changes nothing. It needs numpy and zstandard.
+
+```
+python -I tools/smooth_heights.py --maps packs/lighting/pst_forever/assets/lighting --manifest manifests/lighting.json
+```
+
+`--manifest` writes the new sizes and CRCs, so the zip build accepts the changed files. For the Encounters maps, run it on
+`<MAPGEN_ROOT>/lighting` after `enc_lighting.py` and before `enc_lighting_zip.py`.
+
 ## Releases
 
 Every push to `main` that touches `packs/` or `manifests/` starts the **Build release zips** workflow. It makes a
