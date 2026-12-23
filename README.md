@@ -9,9 +9,10 @@ downloads on every push.
 
 ![The showcase site: hero area picture, before/after sliders and sprite strips](docs/assets/img/site-preview.jpg)
 
-The site is a static archive of what the packs contain: every picture below was rendered from the
-repository's own files by [`tools/site/render.py`](docs/ADD_ASSETS.md), the "original" side read from the
-game's own files. Nothing on it is hand-edited.
+The site is a static archive of what the packs contain. [`tools/site/render.py`](docs/ADD_ASSETS.md) renders every
+picture: the "original" side comes from the games' own files, the rebuilt side from this repository. The exceptions are
+portraits, paperdolls and faces. Those come from the upscaled masters the packs were built from, because the packed
+files use DXT5 texture compression and its 4x4 blocks show at browser size. Nothing is hand-edited.
 
 ## Asset categories
 
@@ -47,7 +48,7 @@ the area it replaces. Nothing is paired by filename alone. Two examples from thi
 | ![Area AR0100, original tileset](docs/assets/img/areas/ar0100_van.jpg) | ![Area AR0100, rebuilt tileset](docs/assets/img/areas/ar0100_hd.jpg) |
 
 The area pair above is the whole 42x30-cell map of the first area in the game, left at the game's 64-pixel
-tiles, right at the pack's 256-pixel tiles; the site lets you slide, zoom and go fullscreen on all 110 entries.
+tiles, right at the pack's 256-pixel tiles; the site lets you slide, zoom and open all 170 pairs over the whole window.
 
 ## In motion
 
@@ -70,9 +71,9 @@ beside the game's own cycles.
 | Page | What it does |
 |---|---|
 | `index.html` | Hero, featured comparisons, party, animations, environments |
-| `gallery.html` | Every rendered picture, filterable by category and by letter range (A–F, G–M, N–S, T–Z), lightbox with zoom and fullscreen |
-| `compare.html` | Draggable before/after sliders; side-by-side and zoom on every card |
-| `creatures.html` | Party and creature sprites, original beside rebuilt |
+| `gallery.html` | Every rendered picture, filterable by category and first letter (only choices that have pictures are shown), with a full-window viewer: zoom, pan, slider, fullscreen |
+| `compare.html` | Draggable before/after sliders; side-by-side, zoom and full size on every card |
+| `creatures.html` | Party and creature sprites, plus the ones ported from Baldur's Gate II and Icewind Dale, original beside rebuilt |
 | `environments.html` | A curated sample of area types — Sigil, Curst, the Mortuary, indoors and outdoors — at full resolution, with comparisons |
 | `animations.html` | Spell effects, area animations and faces as loops |
 | `enhancements.html` | Lighting/depth data, paperdolls, smooth faces, the Encounters packs |

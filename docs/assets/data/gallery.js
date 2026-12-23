@@ -1,7 +1,7 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
-# Written by tools/site/render.py manifest. The site reads window.GALLERY.
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Written by tools/site/render.py manifest. The site reads window.GALLERY.
 window.GALLERY = {
- "generated": "2026-12-21T03:01:41",
+ "generated": "2026-12-23T00:20:48",
  "note": "Rendered by tools/site/render.py; paths are relative to docs/.",
  "categories": [
   {
@@ -42,15 +42,21 @@ window.GALLERY = {
   {
    "id": "encounters",
    "title": "Encounters mod",
-   "blurb": "HD sprites of the creatures the Encounters mod ports in from Baldur's Gate 2 and Icewind Dale."
+   "blurb": "Creatures ported from Baldur's Gate II and Icewind Dale for the Encounters mod."
   }
  ],
+ "origins": {
+  "pst": "Planescape: Torment",
+  "bg2": "Baldur's Gate II",
+  "iwd": "Icewind Dale"
+ },
  "items": [
   {
    "id": "cat1ffgb",
    "name": "Fall From Grace",
    "category": "creatures",
-   "description": "Party member. HD sprite of fall from grace, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "Party member. HD sprite of Fall From Grace, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1ffgb_hd.png",
    "original": "assets/img/sprites/cat1ffgb_van.png",
    "animation": null,
@@ -66,7 +72,8 @@ window.GALLERY = {
    "id": "cat1igyb",
    "name": "Ignus",
    "category": "creatures",
-   "description": "Party member. HD sprite of ignus, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "Party member. HD sprite of Ignus, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1igyb_hd.png",
    "original": "assets/img/sprites/cat1igyb_van.png",
    "animation": null,
@@ -82,7 +89,8 @@ window.GALLERY = {
    "id": "cat1mrtb",
    "name": "Morte",
    "category": "creatures",
-   "description": "Party member. HD sprite of morte, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "Party member. HD sprite of Morte, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1mrtb_hd.png",
    "original": "assets/img/sprites/cat1mrtb_van.png",
    "animation": null,
@@ -98,7 +106,8 @@ window.GALLERY = {
    "id": "cat1ndmb",
    "name": "Nordom",
    "category": "creatures",
-   "description": "Party member. HD sprite of nordom, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "Party member. HD sprite of Nordom, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1ndmb_hd.png",
    "original": "assets/img/sprites/cat1ndmb_van.png",
    "animation": null,
@@ -114,7 +123,8 @@ window.GALLERY = {
    "id": "dat1annb",
    "name": "Annah",
    "category": "creatures",
-   "description": "Party member. HD sprite of annah, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "Party member. HD sprite of Annah, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1annb_hd.png",
    "original": "assets/img/sprites/dat1annb_van.png",
    "animation": null,
@@ -130,7 +140,8 @@ window.GALLERY = {
    "id": "dat1dkkb",
    "name": "Dakkon",
    "category": "creatures",
-   "description": "Party member. HD sprite of dakkon, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "Party member. HD sprite of Dakkon, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1dkkb_hd.png",
    "original": "assets/img/sprites/dat1dkkb_van.png",
    "animation": null,
@@ -146,7 +157,8 @@ window.GALLERY = {
    "id": "dat1noab",
    "name": "Nameless One with Axe",
    "category": "creatures",
-   "description": "Party member. HD sprite of nameless one with axe, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "Party member. HD sprite of Nameless One with Axe, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1noab_hd.png",
    "original": "assets/img/sprites/dat1noab_van.png",
    "animation": null,
@@ -162,7 +174,8 @@ window.GALLERY = {
    "id": "dat1vhab",
    "name": "Vhailor",
    "category": "creatures",
-   "description": "Party member. HD sprite of vhailor, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "Party member. HD sprite of Vhailor, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1vhab_hd.png",
    "original": "assets/img/sprites/dat1vhab_van.png",
    "animation": null,
@@ -272,7 +285,7 @@ window.GALLERY = {
   },
   {
    "id": "stpnoa",
-   "name": "Nameless One (NOA)",
+   "name": "Nameless One",
    "category": "portraits",
    "description": "Character-sheet portrait, 600x600 (the game had 150x150).",
    "image": "assets/img/portraits/stpnoa_hd.png",
@@ -399,7 +412,7 @@ window.GALLERY = {
   },
   {
    "id": "ivpnoa",
-   "name": "Nameless One (NOA)",
+   "name": "Nameless One",
    "category": "paperdolls",
    "description": "Inventory paperdoll, redrawn over a sharp background.",
    "image": "assets/img/portraits/ivpnoa_hd.png",
@@ -432,10 +445,10 @@ window.GALLERY = {
    "id": "wmpann",
    "name": "Annah — animated face",
    "category": "faces",
-   "description": "Bottom-bar face animation: vanilla cycle beside the HD one.",
-   "image": "assets/img/faces/wmpann_hd.gif",
-   "original": "assets/img/faces/wmpann.gif",
-   "animation": "assets/img/faces/wmpann_hd.gif",
+   "description": "Animated face from the bottom bar, with in-between frames for up to 60 a second.",
+   "image": "assets/img/faces/wmpann_hd.webp",
+   "original": "assets/img/faces/wmpann_van.webp",
+   "animation": "assets/img/faces/wmpann_hd.webp",
    "tags": [
     "face",
     "animation"
@@ -447,10 +460,10 @@ window.GALLERY = {
    "id": "wmpdkk",
    "name": "Dakkon — animated face",
    "category": "faces",
-   "description": "Bottom-bar face animation: vanilla cycle beside the HD one.",
-   "image": "assets/img/faces/wmpdkk_hd.gif",
-   "original": "assets/img/faces/wmpdkk.gif",
-   "animation": "assets/img/faces/wmpdkk_hd.gif",
+   "description": "Animated face from the bottom bar, with in-between frames for up to 60 a second.",
+   "image": "assets/img/faces/wmpdkk_hd.webp",
+   "original": "assets/img/faces/wmpdkk_van.webp",
+   "animation": "assets/img/faces/wmpdkk_hd.webp",
    "tags": [
     "face",
     "animation"
@@ -462,10 +475,10 @@ window.GALLERY = {
    "id": "wmpffg",
    "name": "Fall From Grace — animated face",
    "category": "faces",
-   "description": "Bottom-bar face animation: vanilla cycle beside the HD one.",
-   "image": "assets/img/faces/wmpffg_hd.gif",
-   "original": "assets/img/faces/wmpffg.gif",
-   "animation": "assets/img/faces/wmpffg_hd.gif",
+   "description": "Animated face from the bottom bar, with in-between frames for up to 60 a second.",
+   "image": "assets/img/faces/wmpffg_hd.webp",
+   "original": "assets/img/faces/wmpffg_van.webp",
+   "animation": "assets/img/faces/wmpffg_hd.webp",
    "tags": [
     "face",
     "animation"
@@ -477,10 +490,10 @@ window.GALLERY = {
    "id": "wmpigy",
    "name": "Ignus — animated face",
    "category": "faces",
-   "description": "Bottom-bar face animation: vanilla cycle beside the HD one.",
-   "image": "assets/img/faces/wmpigy_hd.gif",
-   "original": "assets/img/faces/wmpigy.gif",
-   "animation": "assets/img/faces/wmpigy_hd.gif",
+   "description": "Animated face from the bottom bar, with in-between frames for up to 60 a second.",
+   "image": "assets/img/faces/wmpigy_hd.webp",
+   "original": "assets/img/faces/wmpigy_van.webp",
+   "animation": "assets/img/faces/wmpigy_hd.webp",
    "tags": [
     "face",
     "animation"
@@ -492,10 +505,10 @@ window.GALLERY = {
    "id": "wmpmrt",
    "name": "Morte — animated face",
    "category": "faces",
-   "description": "Bottom-bar face animation: vanilla cycle beside the HD one.",
-   "image": "assets/img/faces/wmpmrt_hd.gif",
-   "original": "assets/img/faces/wmpmrt.gif",
-   "animation": "assets/img/faces/wmpmrt_hd.gif",
+   "description": "Animated face from the bottom bar, with in-between frames for up to 60 a second.",
+   "image": "assets/img/faces/wmpmrt_hd.webp",
+   "original": "assets/img/faces/wmpmrt_van.webp",
+   "animation": "assets/img/faces/wmpmrt_hd.webp",
    "tags": [
     "face",
     "animation"
@@ -507,10 +520,10 @@ window.GALLERY = {
    "id": "wmpnam1",
    "name": "Nameless One — animated face",
    "category": "faces",
-   "description": "Bottom-bar face animation: vanilla cycle beside the HD one.",
-   "image": "assets/img/faces/wmpnam1_hd.gif",
-   "original": "assets/img/faces/wmpnam1.gif",
-   "animation": "assets/img/faces/wmpnam1_hd.gif",
+   "description": "Animated face from the bottom bar, with in-between frames for up to 60 a second.",
+   "image": "assets/img/faces/wmpnam1_hd.webp",
+   "original": "assets/img/faces/wmpnam1_van.webp",
+   "animation": "assets/img/faces/wmpnam1_hd.webp",
    "tags": [
     "face",
     "animation"
@@ -522,10 +535,10 @@ window.GALLERY = {
    "id": "wmpndm",
    "name": "Nordom — animated face",
    "category": "faces",
-   "description": "Bottom-bar face animation: vanilla cycle beside the HD one.",
-   "image": "assets/img/faces/wmpndm_hd.gif",
-   "original": "assets/img/faces/wmpndm.gif",
-   "animation": "assets/img/faces/wmpndm_hd.gif",
+   "description": "Animated face from the bottom bar, with in-between frames for up to 60 a second.",
+   "image": "assets/img/faces/wmpndm_hd.webp",
+   "original": "assets/img/faces/wmpndm_van.webp",
+   "animation": "assets/img/faces/wmpndm_hd.webp",
    "tags": [
     "face",
     "animation"
@@ -537,10 +550,10 @@ window.GALLERY = {
    "id": "wmpvha",
    "name": "Vhailor — animated face",
    "category": "faces",
-   "description": "Bottom-bar face animation: vanilla cycle beside the HD one.",
-   "image": "assets/img/faces/wmpvha_hd.gif",
-   "original": "assets/img/faces/wmpvha.gif",
-   "animation": "assets/img/faces/wmpvha_hd.gif",
+   "description": "Animated face from the bottom bar, with in-between frames for up to 60 a second.",
+   "image": "assets/img/faces/wmpvha_hd.webp",
+   "original": "assets/img/faces/wmpvha_van.webp",
+   "animation": "assets/img/faces/wmpvha_hd.webp",
    "tags": [
     "face",
     "animation"
@@ -856,7 +869,8 @@ window.GALLERY = {
    "id": "cat1absb",
    "name": "Abishai",
    "category": "creatures",
-   "description": "HD sprite of abishai, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Abishai, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1absb_hd.png",
    "original": "assets/img/sprites/cat1absb_van.png",
    "animation": null,
@@ -871,7 +885,8 @@ window.GALLERY = {
    "id": "cat1acab",
    "name": "Ghoul Queen Acaste",
    "category": "creatures",
-   "description": "HD sprite of ghoul queen acaste, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Ghoul Queen Acaste, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1acab_hd.png",
    "original": "assets/img/sprites/cat1acab_van.png",
    "animation": null,
@@ -886,7 +901,8 @@ window.GALLERY = {
    "id": "cat1advb",
    "name": "Advocate",
    "category": "creatures",
-   "description": "HD sprite of advocate, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Advocate, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1advb_hd.png",
    "original": "assets/img/sprites/cat1advb_van.png",
    "animation": null,
@@ -901,7 +917,8 @@ window.GALLERY = {
    "id": "cat1armb",
    "name": "Skeleton, Giant Armored",
    "category": "creatures",
-   "description": "HD sprite of skeleton, giant armored, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Skeleton, Giant Armored, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1armb_hd.png",
    "original": "assets/img/sprites/cat1armb_van.png",
    "animation": null,
@@ -916,7 +933,8 @@ window.GALLERY = {
    "id": "cat1camb",
    "name": "Campatuskanella",
    "category": "creatures",
-   "description": "HD sprite of campatuskanella, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Campatuskanella, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1camb_hd.png",
    "original": "assets/img/sprites/cat1camb_van.png",
    "animation": null,
@@ -931,7 +949,8 @@ window.GALLERY = {
    "id": "cat1cgdb",
    "name": "Curst Guard",
    "category": "creatures",
-   "description": "HD sprite of curst guard, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Curst Guard, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1cgdb_hd.png",
    "original": "assets/img/sprites/cat1cgdb_van.png",
    "animation": null,
@@ -946,7 +965,8 @@ window.GALLERY = {
    "id": "cat1colb",
    "name": "Collector",
    "category": "creatures",
-   "description": "HD sprite of collector, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Collector, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1colb_hd.png",
    "original": "assets/img/sprites/cat1colb_van.png",
    "animation": null,
@@ -961,7 +981,8 @@ window.GALLERY = {
    "id": "cat1corb",
    "name": "Cornugon",
    "category": "creatures",
-   "description": "HD sprite of cornugon, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Cornugon, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1corb_hd.png",
    "original": "assets/img/sprites/cat1corb_van.png",
    "animation": null,
@@ -976,7 +997,8 @@ window.GALLERY = {
    "id": "cat1crnb",
    "name": "Cranium Rat",
    "category": "creatures",
-   "description": "HD sprite of cranium rat, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Cranium Rat, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1crnb_hd.png",
    "original": "assets/img/sprites/cat1crnb_van.png",
    "animation": null,
@@ -991,7 +1013,8 @@ window.GALLERY = {
    "id": "cat1dabb",
    "name": "Dabus",
    "category": "creatures",
-   "description": "HD sprite of dabus, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Dabus, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1dabb_hd.png",
    "original": "assets/img/sprites/cat1dabb_van.png",
    "animation": null,
@@ -1006,7 +1029,8 @@ window.GALLERY = {
    "id": "cat1ebbb",
    "name": "Ebb Creakknees",
    "category": "creatures",
-   "description": "HD sprite of ebb creakknees, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Ebb Creakknees, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1ebbb_hd.png",
    "original": "assets/img/sprites/cat1ebbb_van.png",
    "animation": null,
@@ -1021,7 +1045,8 @@ window.GALLERY = {
    "id": "cat1fhjb",
    "name": "Fhjull",
    "category": "creatures",
-   "description": "HD sprite of fhjull, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Fhjull, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1fhjb_hd.png",
    "original": "assets/img/sprites/cat1fhjb_van.png",
    "animation": null,
@@ -1036,7 +1061,8 @@ window.GALLERY = {
    "id": "cat1garb",
    "name": "Garolyth",
    "category": "creatures",
-   "description": "HD sprite of garolyth, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Garolyth, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1garb_hd.png",
    "original": "assets/img/sprites/cat1garb_van.png",
    "animation": null,
@@ -1051,7 +1077,8 @@ window.GALLERY = {
    "id": "cat1gdgb",
    "name": "Godsman Guard",
    "category": "creatures",
-   "description": "HD sprite of godsman guard, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Godsman Guard, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1gdgb_hd.png",
    "original": "assets/img/sprites/cat1gdgb_van.png",
    "animation": null,
@@ -1066,7 +1093,8 @@ window.GALLERY = {
    "id": "cat1glab",
    "name": "Glabrezu",
    "category": "creatures",
-   "description": "HD sprite of glabrezu, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Glabrezu, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1glab_hd.png",
    "original": "assets/img/sprites/cat1glab_van.png",
    "animation": null,
@@ -1081,7 +1109,8 @@ window.GALLERY = {
    "id": "cat1grib",
    "name": "Grillig",
    "category": "creatures",
-   "description": "HD sprite of grillig, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Grillig, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1grib_hd.png",
    "original": "assets/img/sprites/cat1grib_van.png",
    "animation": null,
@@ -1096,7 +1125,8 @@ window.GALLERY = {
    "id": "cat1grkb",
    "name": "Gronk",
    "category": "creatures",
-   "description": "HD sprite of gronk, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Gronk, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1grkb_hd.png",
    "original": "assets/img/sprites/cat1grkb_van.png",
    "animation": null,
@@ -1111,7 +1141,8 @@ window.GALLERY = {
    "id": "cat1harb",
    "name": "Harmonium",
    "category": "creatures",
-   "description": "HD sprite of harmonium, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Harmonium, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1harb_hd.png",
    "original": "assets/img/sprites/cat1harb_van.png",
    "animation": null,
@@ -1126,7 +1157,8 @@ window.GALLERY = {
    "id": "cat1hrsb",
    "name": "Horse Guy",
    "category": "creatures",
-   "description": "HD sprite of horse guy, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Horse Guy, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1hrsb_hd.png",
    "original": "assets/img/sprites/cat1hrsb_van.png",
    "animation": null,
@@ -1141,7 +1173,8 @@ window.GALLERY = {
    "id": "cat1jbrb",
    "name": "James Bird",
    "category": "creatures",
-   "description": "HD sprite of james bird, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of James Bird, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1jbrb_hd.png",
    "original": "assets/img/sprites/cat1jbrb_van.png",
    "animation": null,
@@ -1156,7 +1189,8 @@ window.GALLERY = {
    "id": "cat1jftb",
    "name": "Lim-Lim",
    "category": "creatures",
-   "description": "HD sprite of lim-lim, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Lim-Lim, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1jftb_hd.png",
    "original": "assets/img/sprites/cat1jftb_van.png",
    "animation": null,
@@ -1171,7 +1205,8 @@ window.GALLERY = {
    "id": "cat1lemb",
    "name": "Lemure",
    "category": "creatures",
-   "description": "HD sprite of lemure, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Lemure, upscaled from the game's BAM.",
    "image": "assets/img/sprites/cat1lemb_hd.png",
    "original": "assets/img/sprites/cat1lemb_van.png",
    "animation": null,
@@ -1186,7 +1221,8 @@ window.GALLERY = {
    "id": "dat1cthb",
    "name": "Thug",
    "category": "creatures",
-   "description": "HD sprite of thug, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Thug, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1cthb_hd.png",
    "original": "assets/img/sprites/dat1cthb_van.png",
    "animation": null,
@@ -1201,7 +1237,8 @@ window.GALLERY = {
    "id": "dat1dtfb",
    "name": "Dustman Female",
    "category": "creatures",
-   "description": "HD sprite of dustman female, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Dustman Female, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1dtfb_hd.png",
    "original": "assets/img/sprites/dat1dtfb_van.png",
    "animation": null,
@@ -1216,7 +1253,8 @@ window.GALLERY = {
    "id": "dat1hlfb",
    "name": "Lower Class Townie, Female",
    "category": "creatures",
-   "description": "HD sprite of lower class townie, female, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Lower Class Townie, Female, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1hlfb_hd.png",
    "original": "assets/img/sprites/dat1hlfb_van.png",
    "animation": null,
@@ -1231,7 +1269,8 @@ window.GALLERY = {
    "id": "dat1hufb",
    "name": "Upper Class Townie, Female",
    "category": "creatures",
-   "description": "HD sprite of upper class townie, female, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Upper Class Townie, Female, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1hufb_hd.png",
    "original": "assets/img/sprites/dat1hufb_van.png",
    "animation": null,
@@ -1246,7 +1285,8 @@ window.GALLERY = {
    "id": "dat1mhtb",
    "name": "Merchant",
    "category": "creatures",
-   "description": "HD sprite of merchant, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Merchant, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1mhtb_hd.png",
    "original": "assets/img/sprites/dat1mhtb_van.png",
    "animation": null,
@@ -1261,7 +1301,8 @@ window.GALLERY = {
    "id": "dat1nozb",
    "name": "Nameless One with Zombie Disguise",
    "category": "creatures",
-   "description": "HD sprite of nameless one with zombie disguise, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Nameless One with Zombie Disguise, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1nozb_hd.png",
    "original": "assets/img/sprites/dat1nozb_van.png",
    "animation": null,
@@ -1276,7 +1317,8 @@ window.GALLERY = {
    "id": "dat1skwb",
    "name": "Skeleton, Worker",
    "category": "creatures",
-   "description": "HD sprite of skeleton, worker, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Skeleton, Worker, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1skwb_hd.png",
    "original": "assets/img/sprites/dat1skwb_van.png",
    "animation": null,
@@ -1291,7 +1333,8 @@ window.GALLERY = {
    "id": "dat1sptb",
    "name": "Skeleton, Priest",
    "category": "creatures",
-   "description": "HD sprite of skeleton, priest, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Skeleton, Priest, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1sptb_hd.png",
    "original": "assets/img/sprites/dat1sptb_van.png",
    "animation": null,
@@ -1306,7 +1349,8 @@ window.GALLERY = {
    "id": "dat1tffb",
    "name": "Tiefling Female",
    "category": "creatures",
-   "description": "HD sprite of tiefling female, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Tiefling Female, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1tffb_hd.png",
    "original": "assets/img/sprites/dat1tffb_van.png",
    "animation": null,
@@ -1321,7 +1365,8 @@ window.GALLERY = {
    "id": "dat1zmfb",
    "name": "Zombie, Female",
    "category": "creatures",
-   "description": "HD sprite of zombie, female, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Zombie, Female, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1zmfb_hd.png",
    "original": "assets/img/sprites/dat1zmfb_van.png",
    "animation": null,
@@ -1336,7 +1381,8 @@ window.GALLERY = {
    "id": "dat1zmmb",
    "name": "Zombie, Male",
    "category": "creatures",
-   "description": "HD sprite of zombie, male, upscaled from the game's BAM.",
+   "origin": "pst",
+   "description": "HD sprite of Zombie, Male, upscaled from the game's BAM.",
    "image": "assets/img/sprites/dat1zmmb_hd.png",
    "original": "assets/img/sprites/dat1zmmb_van.png",
    "animation": null,
@@ -1348,213 +1394,1329 @@ window.GALLERY = {
    "order": 50
   },
   {
-   "id": "mairg1",
-   "name": "MAIRG1",
+   "id": "mair",
+   "name": "Elemental Air",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/mairg1_hd.png",
-   "original": null,
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. In the Encounters creature pack.",
+   "image": "assets/img/encounters/mair_hd.png",
+   "original": "assets/img/encounters/mair_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "bg2"
    ],
    "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MAIRG1.HDS",
    "order": 55
   },
   {
-   "id": "maisg1",
-   "name": "MAISG1",
+   "id": "mais",
+   "name": "Elemental Air Small",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/maisg1_hd.png",
-   "original": null,
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. In the Encounters creature pack.",
+   "image": "assets/img/encounters/mais_hd.png",
+   "original": "assets/img/encounters/mais_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "bg2"
    ],
    "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MAISG1.HDS",
    "order": 55
   },
   {
-   "id": "man2a1",
-   "name": "MAN2A1",
+   "id": "man2",
+   "name": "Animated Plate Dark",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/man2a1_hd.png",
-   "original": null,
+   "origin": "iwd",
+   "description": "From Icewind Dale. In the Encounters creature pack.",
+   "image": "assets/img/encounters/man2_hd.png",
+   "original": "assets/img/encounters/man2_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "iwd"
    ],
-   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MAN2A1.HDS",
+   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MAN2SD.HDS",
    "order": 55
   },
   {
-   "id": "man2gh",
-   "name": "MAN2GH",
+   "id": "man3",
+   "name": "Animated Plate Green",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/man2gh_hd.png",
-   "original": null,
+   "origin": "iwd",
+   "description": "From Icewind Dale. In the Encounters creature pack.",
+   "image": "assets/img/encounters/man3_hd.png",
+   "original": "assets/img/encounters/man3_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "iwd"
    ],
-   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MAN2GH.HDS",
+   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MAN3SD.HDS",
    "order": 55
   },
   {
-   "id": "man3sc",
-   "name": "MAN3SC",
+   "id": "mani",
+   "name": "Animated Plate Bronze",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/man3sc_hd.png",
-   "original": null,
+   "origin": "iwd",
+   "description": "From Icewind Dale. In the Encounters creature pack.",
+   "image": "assets/img/encounters/mani_hd.png",
+   "original": "assets/img/encounters/mani_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "iwd"
    ],
-   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MAN3SC.HDS",
+   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MANISD.HDS",
    "order": 55
   },
   {
-   "id": "mania1",
-   "name": "MANIA1",
+   "id": "masg",
+   "name": "Deva Monadic",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/mania1_hd.png",
-   "original": null,
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/masg_hd.png",
+   "original": "assets/img/encounters/masg_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "bg2"
    ],
-   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MANIA1.HDS",
+   "source": "stash/pst-encounters-hd-sprites/MASGG1.HDS",
    "order": 55
   },
   {
-   "id": "meaeg1",
-   "name": "MEAEG1",
+   "id": "mbbm",
+   "name": "Beetle Black",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/meaeg1_hd.png",
-   "original": null,
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mbbm_hd.png",
+   "original": "assets/img/encounters/mbbm_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MBBMSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mbe1",
+   "name": "Belhifet",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mbe1_hd.png",
+   "original": "assets/img/encounters/mbe1_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MBE1SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mbeg",
+   "name": "Death Tyrant",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mbeg_hd.png",
+   "original": "assets/img/encounters/mbeg_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MBEGG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mbeh",
+   "name": "Beholder",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mbeh_hd.png",
+   "original": "assets/img/encounters/mbeh_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MBEHG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mbes",
+   "name": "Beholder Small",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mbes_hd.png",
+   "original": "assets/img/encounters/mbes_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MBESG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mbet",
+   "name": "Beetle Copper",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mbet_hd.png",
+   "original": "assets/img/encounters/mbet_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MBETSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mbfi",
+   "name": "Beetle Fire",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mbfi_hd.png",
+   "original": "assets/img/encounters/mbfi_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MBFISD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mbrh",
+   "name": "Beetle Rhinoceros",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mbrh_hd.png",
+   "original": "assets/img/encounters/mbrh_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MBRHSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mcyc",
+   "name": "Cyclops",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mcyc_hd.png",
+   "original": "assets/img/encounters/mcyc_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MCYCSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mdem",
+   "name": "Demogorgon",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mdem_hd.png",
+   "original": "assets/img/encounters/mdem_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MDEMG11.HDS",
+   "order": 55
+  },
+  {
+   "id": "mdji",
+   "name": "Djinni",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mdji_hd.png",
+   "original": "assets/img/encounters/mdji_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MDJIG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mdjl",
+   "name": "Djinni with Legs",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mdjl_hd.png",
+   "original": "assets/img/encounters/mdjl_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MDJLG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mdli",
+   "name": "Demilich",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mdli_hd.png",
+   "original": "assets/img/encounters/mdli_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MDLIG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mdmf",
+   "name": "Deva Monadic Fallen",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mdmf_hd.png",
+   "original": "assets/img/encounters/mdmf_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MDMFG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mdsw",
+   "name": "Dancing Sword",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mdsw_hd.png",
+   "original": "assets/img/encounters/mdsw_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MDSWG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "meae",
+   "name": "Elemental Earth",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. In the Encounters creature pack.",
+   "image": "assets/img/encounters/meae_hd.png",
+   "original": "assets/img/encounters/meae_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
    ],
    "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MEAEG1.HDS",
    "order": 55
   },
   {
-   "id": "measg1",
-   "name": "MEASG1",
+   "id": "meas",
+   "name": "Elemental Earth Small",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/measg1_hd.png",
-   "original": null,
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. In the Encounters creature pack.",
+   "image": "assets/img/encounters/meas_hd.png",
+   "original": "assets/img/encounters/meas_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "bg2"
    ],
    "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MEASG1.HDS",
    "order": 55
   },
   {
-   "id": "mno1a1",
-   "name": "MNO1A1",
+   "id": "mele",
+   "name": "Elemental Earth",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/mno1a1_hd.png",
-   "original": null,
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mele_hd.png",
+   "original": "assets/img/encounters/mele_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "iwd"
    ],
-   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MNO1A1.HDS",
+   "source": "stash/pst-encounters-hd-sprites/MELESD.HDS",
    "order": 55
   },
   {
-   "id": "mno3sc",
-   "name": "MNO3SC",
+   "id": "melf",
+   "name": "Elemental Fire",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/mno3sc_hd.png",
-   "original": null,
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/melf_hd.png",
+   "original": "assets/img/encounters/melf_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "iwd"
    ],
-   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MNO3SC.HDS",
+   "source": "stash/pst-encounters-hd-sprites/MELFSD.HDS",
    "order": 55
   },
   {
-   "id": "mskaa1",
-   "name": "MSKAA1",
+   "id": "melw",
+   "name": "Elemental Water",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/mskaa1_hd.png",
-   "original": null,
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/melw_hd.png",
+   "original": "assets/img/encounters/melw_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "iwd"
    ],
-   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MSKAA1.HDS",
+   "source": "stash/pst-encounters-hd-sprites/MELWSD.HDS",
    "order": 55
   },
   {
-   "id": "mskta1",
-   "name": "MSKTA1",
+   "id": "metn",
+   "name": "Ettin",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/mskta1_hd.png",
-   "original": null,
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/metn_hd.png",
+   "original": "assets/img/encounters/metn_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "bg2"
    ],
-   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MSKTA1.HDS",
+   "source": "stash/pst-encounters-hd-sprites/METNSD.HDS",
    "order": 55
   },
   {
-   "id": "myu1a1",
-   "name": "MYU1A1",
+   "id": "meye",
+   "name": "Wizard Eye",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/myu1a1_hd.png",
-   "original": null,
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/meye_hd.png",
+   "original": "assets/img/encounters/meye_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "bg2"
    ],
-   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MYU1A1.HDS",
+   "source": "stash/pst-encounters-hd-sprites/MEYEG1.HDS",
    "order": 55
   },
   {
-   "id": "myu2sa1",
-   "name": "MYU2SA1",
+   "id": "mfie",
+   "name": "Burning Man",
    "category": "encounters",
-   "description": "HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-   "image": "assets/img/encounters/myu2sa1_hd.png",
-   "original": null,
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mfie_hd.png",
+   "original": "assets/img/encounters/mfie_van.png",
    "animation": null,
    "tags": [
     "encounters",
-    "ported"
+    "ported",
+    "bg2"
    ],
-   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MYU2SA1.HDS",
+   "source": "stash/pst-encounters-hd-sprites/MFIEG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mfig",
+   "name": "Giant Fire",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mfig_hd.png",
+   "original": "assets/img/encounters/mfig_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MFIGSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mfis",
+   "name": "Elemental Fire Small",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mfis_hd.png",
+   "original": "assets/img/encounters/mfis_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MFISG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mgcl",
+   "name": "Greatcat Leopard",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mgcl_hd.png",
+   "original": "assets/img/encounters/mgcl_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MGCLG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mgcp",
+   "name": "Greatcat Panther",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mgcp_hd.png",
+   "original": "assets/img/encounters/mgcp_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MGCPG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mgfi",
+   "name": "Giant Fire",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mgfi_hd.png",
+   "original": "assets/img/encounters/mgfi_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MGFISD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mgfr",
+   "name": "Giant Frost",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mgfr_hd.png",
+   "original": "assets/img/encounters/mgfr_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MGFRSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mgic",
+   "name": "Golem Ice",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mgic_hd.png",
+   "original": "assets/img/encounters/mgic_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MGICSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mgir",
+   "name": "Golem Iron",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mgir_hd.png",
+   "original": "assets/img/encounters/mgir_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MGIRSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mglc",
+   "name": "Golem Clay",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mglc_hd.png",
+   "original": "assets/img/encounters/mglc_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MGLCG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mgve",
+   "name": "Giant Verbeeg",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mgve_hd.png",
+   "original": "assets/img/encounters/mgve_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MGVESD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mhar",
+   "name": "Harpy",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mhar_hd.png",
+   "original": "assets/img/encounters/mhar_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MHARSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mhis",
+   "name": "Histachii",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mhis_hd.png",
+   "original": "assets/img/encounters/mhis_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MHISSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mimp",
+   "name": "Imp",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mimp_hd.png",
+   "original": "assets/img/encounters/mimp_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MIMPG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mkul",
+   "name": "Kuo-Toa Large",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mkul_hd.png",
+   "original": "assets/img/encounters/mkul_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MKULG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mli2",
+   "name": "Lizard Man",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mli2_hd.png",
+   "original": "assets/img/encounters/mli2_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MLI2SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mli3",
+   "name": "Lizard King",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mli3_hd.png",
+   "original": "assets/img/encounters/mli3_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MLI3SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mliz",
+   "name": "Lizard Man Elite",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mliz_hd.png",
+   "original": "assets/img/encounters/mliz_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MLIZSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mmel",
+   "name": "Melissan",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mmel_hd.png",
+   "original": "assets/img/encounters/mmel_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MMELG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mmin",
+   "name": "Minotaur",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mmin_hd.png",
+   "original": "assets/img/encounters/mmin_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MMINSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mmis",
+   "name": "Mist Creature",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mmis_hd.png",
+   "original": "assets/img/encounters/mmis_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MMISG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mmy2",
+   "name": "Myconid Blue",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mmy2_hd.png",
+   "original": "assets/img/encounters/mmy2_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MMY2SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mmyc",
+   "name": "Myconid Red",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mmyc_hd.png",
+   "original": "assets/img/encounters/mmyc_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MMYCSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mno1",
+   "name": "Orog",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. In the Encounters creature pack.",
+   "image": "assets/img/encounters/mno1_hd.png",
+   "original": "assets/img/encounters/mno1_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MNO1SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mno2",
+   "name": "Orog Elite",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. In the Encounters creature pack.",
+   "image": "assets/img/encounters/mno2_hd.png",
+   "original": "assets/img/encounters/mno2_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MNO2SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mno3",
+   "name": "Orog Chieftain",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. In the Encounters creature pack.",
+   "image": "assets/img/encounters/mno3_hd.png",
+   "original": "assets/img/encounters/mno3_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MNO3SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mplf",
+   "name": "Planetar Fallen",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mplf_hd.png",
+   "original": "assets/img/encounters/mplf_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MPLFG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mpln",
+   "name": "Planetar",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mpln_hd.png",
+   "original": "assets/img/encounters/mpln_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MPLNG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mrav",
+   "name": "Raver",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mrav_hd.png",
+   "original": "assets/img/encounters/mrav_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MRAVG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mrem",
+   "name": "Remorhaz",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mrem_hd.png",
+   "original": "assets/img/encounters/mrem_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MREMSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "msa2",
+   "name": "Salamander Frost",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/msa2_hd.png",
+   "original": "assets/img/encounters/msa2_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MSA2SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "msal",
+   "name": "Salamander Fire",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/msal_hd.png",
+   "original": "assets/img/encounters/msal_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MSALSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "msat",
+   "name": "Sahuagin Large",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/msat_hd.png",
+   "original": "assets/img/encounters/msat_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MSATG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "msh2",
+   "name": "Shadow Large",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/msh2_hd.png",
+   "original": "assets/img/encounters/msh2_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MSH2SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mshr",
+   "name": "Shrieker",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mshr_hd.png",
+   "original": "assets/img/encounters/mshr_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MSHRSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mska",
+   "name": "Skeleton Warrior",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. In the Encounters creature pack.",
+   "image": "assets/img/encounters/mska_hd.png",
+   "original": "assets/img/encounters/mska_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MSKASD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mskb",
+   "name": "Skeleton Fiend",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. In the Encounters creature pack.",
+   "image": "assets/img/encounters/mskb_hd.png",
+   "original": "assets/img/encounters/mskb_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MSKBSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mskt",
+   "name": "Skeleton Monster",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. In the Encounters creature pack.",
+   "image": "assets/img/encounters/mskt_hd.png",
+   "original": "assets/img/encounters/mskt_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MSKTSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "msly",
+   "name": "Slayer",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/msly_hd.png",
+   "original": "assets/img/encounters/msly_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MSLYG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "msog",
+   "name": "Solar",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/msog_hd.png",
+   "original": "assets/img/encounters/msog_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MSOGG1.HDS",
+   "order": 55
+  },
+  {
+   "id": "mta2",
+   "name": "Marilith",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mta2_hd.png",
+   "original": "assets/img/encounters/mta2_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MTA2SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mtan",
+   "name": "Fiend Blue",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mtan_hd.png",
+   "original": "assets/img/encounters/mtan_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MTANSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mtro",
+   "name": "Troll",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mtro_hd.png",
+   "original": "assets/img/encounters/mtro_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MTROSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mum2",
+   "name": "Umber Hulk Vodyanoi",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mum2_hd.png",
+   "original": "assets/img/encounters/mum2_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MUM2SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mumb",
+   "name": "Umber Hulk Elder",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mumb_hd.png",
+   "original": "assets/img/encounters/mumb_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MUMBSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mwi3",
+   "name": "Wight Yellow",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mwi3_hd.png",
+   "original": "assets/img/encounters/mwi3_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MWI3SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "mwwe",
+   "name": "Water Weird",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/mwwe_hd.png",
+   "original": "assets/img/encounters/mwwe_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MWWESD.HDS",
+   "order": 55
+  },
+  {
+   "id": "myet",
+   "name": "Tundra Yeti",
+   "category": "encounters",
+   "origin": "iwd",
+   "description": "From Icewind Dale. Upscaled and ready, but the Encounters mod doesn't use it yet.",
+   "image": "assets/img/encounters/myet_hd.png",
+   "original": "assets/img/encounters/myet_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "iwd"
+   ],
+   "source": "stash/pst-encounters-hd-sprites/MYETSD.HDS",
+   "order": 55
+  },
+  {
+   "id": "myu1",
+   "name": "Yuan-Ti",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. In the Encounters creature pack.",
+   "image": "assets/img/encounters/myu1_hd.png",
+   "original": "assets/img/encounters/myu1_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MYU1SD.HDS",
+   "order": 55
+  },
+  {
+   "id": "myu2",
+   "name": "Yuan-Ti Elite",
+   "category": "encounters",
+   "origin": "bg2",
+   "description": "From Baldur's Gate II. In the Encounters creature pack.",
+   "image": "assets/img/encounters/myu2_hd.png",
+   "original": "assets/img/encounters/myu2_van.png",
+   "animation": null,
+   "tags": [
+    "encounters",
+    "ported",
+    "bg2"
+   ],
+   "source": "packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/MYU2SD.HDS",
    "order": 55
   },
   {
@@ -1566,6 +2728,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar0100_tiles_van.jpg",
    "full_image": "assets/img/areas/ar0100_hd.jpg",
    "full_original": "assets/img/areas/ar0100_van.jpg",
+   "huge_image": "assets/img/areas/ar0100_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar0100_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1585,6 +2749,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar0200_tiles_van.jpg",
    "full_image": "assets/img/areas/ar0200_hd.jpg",
    "full_original": "assets/img/areas/ar0200_van.jpg",
+   "huge_image": "assets/img/areas/ar0200_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar0200_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1604,6 +2770,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar0201_tiles_van.jpg",
    "full_image": "assets/img/areas/ar0201_hd.jpg",
    "full_original": "assets/img/areas/ar0201_van.jpg",
+   "huge_image": "assets/img/areas/ar0201_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar0201_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1625,6 +2793,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar0202_tiles_van.jpg",
    "full_image": "assets/img/areas/ar0202_hd.jpg",
    "full_original": "assets/img/areas/ar0202_van.jpg",
+   "huge_image": "assets/img/areas/ar0202_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar0202_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1646,6 +2816,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar0203_tiles_van.jpg",
    "full_image": "assets/img/areas/ar0203_hd.jpg",
    "full_original": "assets/img/areas/ar0203_van.jpg",
+   "huge_image": "assets/img/areas/ar0203_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar0203_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1667,6 +2839,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar0300_tiles_van.jpg",
    "full_image": "assets/img/areas/ar0300_hd.jpg",
    "full_original": "assets/img/areas/ar0300_van.jpg",
+   "huge_image": "assets/img/areas/ar0300_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar0300_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1686,6 +2860,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar0400_tiles_van.jpg",
    "full_image": "assets/img/areas/ar0400_hd.jpg",
    "full_original": "assets/img/areas/ar0400_van.jpg",
+   "huge_image": "assets/img/areas/ar0400_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar0400_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1706,6 +2882,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar0500_tiles_van.jpg",
    "full_image": "assets/img/areas/ar0500_hd.jpg",
    "full_original": "assets/img/areas/ar0500_van.jpg",
+   "huge_image": "assets/img/areas/ar0500_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar0500_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1726,6 +2904,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar0600_tiles_van.jpg",
    "full_image": "assets/img/areas/ar0600_hd.jpg",
    "full_original": "assets/img/areas/ar0600_van.jpg",
+   "huge_image": "assets/img/areas/ar0600_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar0600_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1745,6 +2925,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar0700_tiles_van.jpg",
    "full_image": "assets/img/areas/ar0700_hd.jpg",
    "full_original": "assets/img/areas/ar0700_van.jpg",
+   "huge_image": "assets/img/areas/ar0700_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar0700_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1765,6 +2947,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar0800_tiles_van.jpg",
    "full_image": "assets/img/areas/ar0800_hd.jpg",
    "full_original": "assets/img/areas/ar0800_van.jpg",
+   "huge_image": "assets/img/areas/ar0800_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar0800_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1785,6 +2969,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar0900_tiles_van.jpg",
    "full_image": "assets/img/areas/ar0900_hd.jpg",
    "full_original": "assets/img/areas/ar0900_van.jpg",
+   "huge_image": "assets/img/areas/ar0900_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar0900_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1805,6 +2991,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar13en_tiles_van.jpg",
    "full_image": "assets/img/areas/ar13en_hd.jpg",
    "full_original": "assets/img/areas/ar13en_van.jpg",
+   "huge_image": "assets/img/areas/ar13en_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar13en_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1825,6 +3013,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar1400_tiles_van.jpg",
    "full_image": "assets/img/areas/ar1400_hd.jpg",
    "full_original": "assets/img/areas/ar1400_van.jpg",
+   "huge_image": "assets/img/areas/ar1400_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar1400_huge_van.webp",
    "animation": null,
    "tags": [
     "area",
@@ -1844,6 +3034,8 @@ window.GALLERY = {
    "original": "assets/img/areas/ar1600_tiles_van.jpg",
    "full_image": "assets/img/areas/ar1600_hd.jpg",
    "full_original": "assets/img/areas/ar1600_van.jpg",
+   "huge_image": "assets/img/areas/ar1600_huge_hd.webp",
+   "huge_original": "assets/img/areas/ar1600_huge_van.webp",
    "animation": null,
    "tags": [
     "area",

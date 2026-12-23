@@ -8,6 +8,10 @@ and, for the "before" side of comparisons, the vanilla game files through the PS
 readers (FOREVER_REPO and GAME_DIR come from .env / .env.sample). Writes PNG/JPG/GIF into docs/assets
 and the gallery manifest docs/assets/data/gallery.json. Original assets are never modified.
 
+Portraits, paperdolls and faces come from the upscaled masters in HIRES_WORK/portraits when they are
+there: the packed files are DXT5, and its 4x4 blocks show at browser size (in game the pictures are
+drawn much smaller). The ports' "before" side is read from the BG2:EE and IWD:EE installs.
+
 Sub-commands: hds (dump one .HDS frame), portraits, sprites, effects, anims, areas, faces, hero,
 manifest, all. Everything is idempotent: rerunning only rewrites what changed.
 """
@@ -28,6 +32,7 @@ ANIMS = os.path.join(PACKS, "hd-effects", "pst_forever", "assets", "hires", "ani
 AREAS = os.path.join(PACKS, "hd-areas", "pst_forever", "assets", "hires")
 PORTRAITS = os.path.join(PACKS, "hd-portraits", "pst_forever", "assets", "hires", "portraits")
 ENC_SPRITES = os.path.join(PACKS, "pst-encounters-hd-creatures", "pst_forever", "assets", "hires", "sprites")
+ENC_STASH = os.path.join(ROOT, "stash", "pst-encounters-hd-sprites")
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import numpy as np  # noqa: E402
@@ -43,6 +48,9 @@ import ieres  # noqa: E402
 import ie  # noqa: E402
 import mos as fmos  # noqa: E402
 import sprite_depth as S  # noqa: E402
+
+import portraits as fport  # noqa: E402
+import enc_allowed  # noqa: E402
 
 try:
     import zstandard
@@ -335,6 +343,13 @@ def to_gif(frames, path, duration=110, max_px=320, bg=BG):
     return True
 
 
+def to_webp(frames, path, duration):
+    """Full-colour animation: a GIF's 255 colours turn into speckle on the faces."""
+    ims = [on_bg(im) for im in frames if im is not None]
+    if ims:
+        ims[0].save(path, save_all=True, append_images=ims[1:], duration=duration, loop=0, quality=90, method=6)
+
+
 def save_png(im, path, max_px=None):
     if max_px and max(im.size) > max_px:
         k = max_px / max(im.size)
@@ -410,9 +425,12 @@ CREATURE_KEYWORDS = [
 EFFECTS_PICK = ["S056FRBL", "IGSPARK", "S001ANGR", "S013MINR", "S013SPKL", "S022CURS",
                 "S024GOUP", "S056ICBL", "BLOODM", "CH01NUKE", "A010SPIN", "A003INTR"]
 ANIMS_PICK = ["ALLEY_S"]  # extended by what the anims folder actually holds (see cmd_anims)
-# a spread of the Encounters mod's ported creatures, one or two per sprite family in the pack
-ENC_PICK = ["MAIRG1", "MAISG1", "MEAEG1", "MEASG1", "MAN2A1", "MAN3SC", "MANIA1",
-            "MNO1A1", "MNO3SC", "MSKAA1", "MSKTA1", "MYU1A1", "MYU2SA1", "MAN2GH"]
+# the Encounters mod's ports: every card on its allowed list, less the unused and doubled ones
+ENC_SKIP = {"MDJC", "MASL", "MSOL"}   # an unused BG2 djinni; IWD's copies of BG2's deva and solar
+ENC_LABEL = {"MDJL": "Djinni with Legs"}
+ENC_POSE = ("SD", "G1", "SC", "G11")  # standing pose first
+ENC_CYCLE = {"MGCL": 2, "MGCP": 2, "MDSW": 3, "MHAR": 1}  # these are hard to read from the front
+AREA_PIXELS = 40_000_000              # the viewer's big area pictures: pixels per picture
 AREAS_PICK = None  # None = pick by ARE names at run time (cmd_areas)
 
 
@@ -423,6 +441,7 @@ def ensure(path):
 
 # ---------------------------------------------------------------- the manifest
 
+ORIGINS = {"pst": "Planescape: Torment", "bg2": "Baldur's Gate II", "iwd": "Icewind Dale"}
 WHO = {"ANN": "Annah", "DKK": "Dakkon", "FFG": "Fall From Grace", "IGY": "Ignus",
        "MRT": "Morte", "NDM": "Nordom", "VHA": "Vhailor"}
 
@@ -463,7 +482,7 @@ def cmd_manifest(a):
         {"id": "areas", "title": "Environments",
          "blurb": "All 123 area tilesets at x4, here shown as a selection with the game's own beside them."},
         {"id": "encounters", "title": "Encounters mod",
-         "blurb": "HD sprites of the creatures the Encounters mod ports in from Baldur's Gate 2 and Icewind Dale."},
+         "blurb": "Creatures ported from Baldur's Gate II and Icewind Dale for the Encounters mod."},
     ]
     items = []
 
@@ -486,8 +505,8 @@ def cmd_manifest(a):
         if not os.path.exists(os.path.join(ROOT, "docs", hd)):
             continue
         party = bam in {pick_creature([p])[0] for p in PARTY if pick_creature([p])}
-        add(id=bam.lower(), name=label, category="creatures",
-            description=("Party member. " if party else "") + f"HD sprite of {label.lower()}, upscaled from the game's BAM.",
+        add(id=bam.lower(), name=label, category="creatures", origin="pst",
+            description=("Party member. " if party else "") + f"HD sprite of {label}, upscaled from the game's BAM.",
             image=hd, original=van if os.path.exists(os.path.join(ROOT, "docs", van)) else None,
             animation=None, tags=["sprite", "hd"] + (["party"] if party else []),
             source=f"packs/hd-creatures/pst_forever/assets/hires/sprites/{bam}.HDS",
@@ -500,7 +519,7 @@ def cmd_manifest(a):
             if name != first:
                 continue
         who = WHO.get(name[3:])
-        label = who or (f"Nameless One ({name[3:]})" if name.startswith(("STPNO", "IVPNO")) else name)
+        label = who or ("Nameless One" if name.startswith(("STPNO", "IVPNO")) else name)
         kind = "portraits" if name.startswith("STP") else "paperdolls"
         hd = f"assets/img/portraits/{name.lower()}_hd.png"
         van = f"assets/img/portraits/{name.lower()}_van.png"
@@ -516,13 +535,13 @@ def cmd_manifest(a):
             order=(10 if kind == "portraits" else 20))
     # faces
     for f in sorted(os.listdir(os.path.join(IMG, "faces"))):
-        if not f.endswith("_hd.gif"):
+        if not f.endswith("_hd.webp"):
             continue
-        name = f[:-7].upper()
+        name = f[:-8].upper()
         who = WHO.get(name[3:]) or ("Nameless One" if name.startswith("WMPNAM") else name)
-        van = f"assets/img/faces/{name.lower()}.gif"
+        van = f"assets/img/faces/{name.lower()}_van.webp"
         add(id=name.lower(), name=f"{who} — animated face", category="faces",
-            description="Bottom-bar face animation: vanilla cycle beside the HD one.",
+            description="Animated face from the bottom bar, with in-between frames for up to 60 a second.",
             image=f"assets/img/faces/{f}",
             original=van if os.path.exists(os.path.join(ROOT, "docs", van)) else None,
             animation=f"assets/img/faces/{f}", tags=["face", "animation"],
@@ -575,21 +594,26 @@ def cmd_manifest(a):
             original=tiles_van if have_tiles else f"assets/img/areas/{res.lower()}_van.jpg",
             full_image=f"assets/img/areas/{f}",
             full_original=f"assets/img/areas/{res.lower()}_van.jpg",
+            huge_image=f"assets/img/areas/{res.lower()}_huge_hd.webp",
+            huge_original=f"assets/img/areas/{res.lower()}_huge_van.webp",
             animation=None, tags=tags, featured=featured,
             source=f"packs/hd-areas/pst_forever/assets/hires/{res}.TIS", order=60)
 
-    # encounters: HD sprites ported from BG2/IWD, shown without a vanilla side
-    for name in ENC_PICK:
-        hd = f"assets/img/encounters/{name.lower()}_hd.png"
-        if not os.path.exists(os.path.join(ROOT, "docs", hd)):
+    # the Encounters mod's ports from BG2 and IWD
+    for pre, origin, label in enc_cards():
+        pic = f"assets/img/encounters/{pre.lower()}"
+        if not os.path.exists(os.path.join(DOCS, pic + "_hd.png")):
             continue
-        add(id=name.lower(), name=name, category="encounters",
-            description="HD sprite of a creature the Encounters mod ports from Baldur's Gate 2 and Icewind Dale.",
-            image=hd, original=None, animation=None, tags=["encounters", "ported"],
-            source=f"packs/pst-encounters-hd-creatures/pst_forever/assets/hires/sprites/{name}.HDS",
-            order=55)
+        base = next(pre + x for x in ENC_POSE if enc_file(pre + x))
+        packed = enc_file(base).startswith(ENC_SPRITES)
+        add(id=pre.lower(), name=label, category="encounters", origin=origin,
+            description=f"From {ORIGINS[origin]}. " + ("In the Encounters creature pack." if packed else
+                                                       "Upscaled and ready, but the Encounters mod doesn't use it yet."),
+            image=pic + "_hd.png", original=pic + "_van.png", animation=None, tags=["encounters", "ported", origin],
+            source=os.path.relpath(enc_file(base), ROOT).replace(os.sep, "/"), order=55)
     # drop generated pictures nothing references any more (pruned portrait variants and the like)
-    keep = {it[k] for it in items for k in ("image", "original", "animation", "full_image", "full_original")
+    keep = {it[k] for it in items for k in ("image", "original", "animation", "full_image", "full_original",
+                                   "huge_image", "huge_original")
             if it.get(k)}
     removed = 0
     for sub in sorted(os.listdir(IMG)):
@@ -607,7 +631,7 @@ def cmd_manifest(a):
     items.sort(key=lambda it: (it["order"], it["id"]))
     man = {"generated": datetime.datetime.now().isoformat(timespec="seconds"),
            "note": "Rendered by tools/site/render.py; paths are relative to docs/.",
-           "categories": cats, "items": items}
+           "categories": cats, "origins": ORIGINS, "items": items}
     os.makedirs(DATA, exist_ok=True)
     blob = json.dumps(man, indent=1, ensure_ascii=False)
     with open(os.path.join(DATA, "gallery.json"), "w", encoding="utf-8") as f:
@@ -615,8 +639,8 @@ def cmd_manifest(a):
     # the same data as a plain assignment: the site then needs no server and no fetch,
     # and opening the pages straight from disk works exactly as well
     with open(os.path.join(DATA, "gallery.js"), "w", encoding="utf-8") as f:
-        f.write("# SPDX-License-Identifier: GPL-2.0-or-later\n"
-                "# Written by tools/site/render.py manifest. The site reads window.GALLERY.\n"
+        f.write("// SPDX-License-Identifier: GPL-2.0-or-later\n"
+                "// Written by tools/site/render.py manifest. The site reads window.GALLERY.\n"
                 "window.GALLERY = " + blob + ";\n")
     print(f"manifest: {len(items)} items, {len(cats)} categories")
     return man
@@ -634,8 +658,11 @@ def cmd_portraits(a):
         who = name[3:]
         hd_path = ensure(os.path.join(IMG, "portraits", f"{name.lower()}_hd.png"))
         van_path = ensure(os.path.join(IMG, "portraits", f"{name.lower()}_van.png"))
-        if not os.path.exists(hd_path):
-            save_png(render_repo_mos(name), hd_path, max_px=1200)
+        if fport.ready(name):
+            save_png(fport.hd_picture(name), hd_path)
+        else:
+            print(f"  {name}: no master, decoded from the pack")
+            save_png(render_repo_mos(name), hd_path)
         try:
             if not os.path.exists(van_path):
                 if kind == "portrait":
@@ -650,35 +677,23 @@ def cmd_portraits(a):
 
 
 def cmd_faces(a):
-    """Animated faces: vanilla from the game's BIF, HD from the deployed BAM V2 + this repo's pages."""
-    names = sorted({f[:-4] for f in os.listdir(PORTRAITS) if f.startswith("WMP") and f.endswith(".BAM")})
-    hd_dir = os.path.join(ieres.GAME, "pst_forever", "assets", "hires", "portraits")
+    """Animated faces: the first talking cycle, vanilla at the engine's 15 frames a second and ours with
+    its in-between frames at 60. Both loops last equally long."""
     made = []
-    for name in names:
-        van_path = ensure(os.path.join(IMG, "faces", f"{name.lower()}.gif"))
-        hd_path = ensure(os.path.join(IMG, "faces", f"{name.lower()}_hd.gif"))
-        try:
-            # the HD side first, so the vanilla side can be stretched onto the same canvas
-            hd = os.path.join(hd_dir, name + ".BAM")
-            hframes = hcyc = hsize = None
-            if os.path.exists(hd):
-                b = open(hd, "rb").read()
-                if b[:8] == b"BAM V2  ":
-                    hframes, hcyc = bam_v2_frames(hd, PORTRAITS)
-                    if hframes:
-                        hsize = hframes[0].size
-            frames, cycles = vanilla_face_frames(name)
-            cyc = (cycles[0] if cycles else list(range(min(8, len(frames)))))[:16]
-            van_frames = [frames[i] for i in cyc if i < len(frames)]
-            if hsize:
-                van_frames = [f.resize(hsize, Image.NEAREST) for f in van_frames]
-            to_gif(van_frames, van_path, duration=120, max_px=260)
-            if hframes and not os.path.exists(hd_path):
-                cyc = hcyc[0] if hcyc else list(range(min(8, len(hframes))))
-                to_gif([hframes[i] for i in cyc[:16]], hd_path, duration=120, max_px=300)
-            made.append(name)
-        except Exception as e:
-            print(f"  face {name} skipped: {e}")
+    for name in sorted({f[:-4] for f in os.listdir(PORTRAITS) if f.startswith("WMP") and f.endswith(".BAM")}):
+        van_path = ensure(os.path.join(IMG, "faces", f"{name.lower()}_van.webp"))
+        hd_path = ensure(os.path.join(IMG, "faces", f"{name.lower()}_hd.webp"))
+        if not fport.ready(name):
+            print(f"  face {name}: no master, skipped")
+            continue
+        old, cyc = fport.face_frames(name)
+        new, cycles = fport.hd_faces(name)
+        size = next(iter(new.values())).size
+        ids = fport.dense_cycles(cyc)[1][:-1]
+        keys = cycles[len(cyc) + 1][:-1]
+        to_webp([Image.fromarray(old[i]).resize(size, Image.NEAREST).convert("RGBA") for i in ids], van_path, 68)
+        to_webp([new[k] for k in keys], hd_path, 17)
+        made.append(name)
     print(f"faces: {len(made)}")
     return made
 
@@ -797,31 +812,105 @@ def cmd_anims(a):
     return made
 
 
+def enc_cards():
+    """[(prefix, 'bg2' or 'iwd', name)] of the ports the site shows."""
+    return [(pre, {"bg2ee": "bg2", "iwdee": "iwd"}[gid], ENC_LABEL.get(pre, card))
+            for pre, (gid, _aid, card) in sorted(enc_allowed.cards().items()) if pre not in ENC_SKIP]
+
+
+def enc_file(name):
+    for d in (ENC_SPRITES, ENC_STASH):
+        p = os.path.join(d, name + ".HDS")
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def enc_bam(gid, name):
+    """The BG2:EE / IWD:EE file itself. The Encounters repo's reader is also called ie: loaded under its own name."""
+    if not enc_allowed._games:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "enc_ie", os.path.join(enc_allowed.repo(), "research", "tools", "ie.py"))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        enc_allowed._games.update({g: m.Game(g) for g in enc_allowed.GAME_ORDER})
+    raw = enc_allowed.game(gid).read(name, "BAM")
+    return S.decode_bam(raw), (zlib.decompress(raw[12:]) if raw[:4] == b"BAMC" else raw)
+
+
+def enc_parts(gid, pre, split):
+    """The files that make up one pose: [(Hds, bam, raw)]. BG2 cuts big creatures into a base and pieces."""
+    base = next((pre + s for s in ENC_POSE if enc_file(pre + s)), None)
+    if base is None:
+        return None, []
+    names = [base]
+    if split:
+        names = [pre + "G1"] + [f"{pre}G1{k}" for k in range(1, 10)]
+    return base, [(Hds(enc_file(n)), *enc_bam(gid, n)) for n in names if enc_file(n)]
+
+
+def enc_pose(parts, cycle):
+    """(HD picture, original on the same canvas) of the cycle's fullest frame, all pieces at the same feet."""
+    best = None
+    for k in range(max(p[1].cycles[cycle][0] for p in parts)):
+        at = []
+        for hds, bam, raw in parts:
+            ids = bam.cycle_frames(cycle) if cycle < len(bam.cycles) else []
+            if k < len(ids) and ids[k] < hds.n and hds.frames[ids[k]][5]:
+                at.append((hds, bam, raw, ids[k]))
+        area = sum(int((bam_rgba(b, r, i).getchannel("A").getextrema()[1] > 0) and
+                       np.count_nonzero(np.asarray(bam_rgba(b, r, i))[..., 3])) for _h, b, r, i in at)
+        if area > (best[0] if best else 50):
+            best = area, at
+    if best is None:
+        return None
+    at = best[1]
+    s, m = at[0][0].scale, at[0][0].margin
+    fr = [(h, b, r, i, b.frames[i]) for h, b, r, i in at]
+    x0, y0 = min(-f.cx for *_x, f in fr), min(-f.cy for *_x, f in fr)
+    x1, y1 = max(f.w - f.cx for *_x, f in fr), max(f.h - f.cy for *_x, f in fr)
+    size = ((x1 - x0 + 2 * m) * s, (y1 - y0 + 2 * m) * s)
+    hd, van = Image.new("RGBA", size), Image.new("RGBA", size)
+    for h, b, r, i, f in fr:
+        pos = ((-f.cx - x0) * s, (-f.cy - y0) * s)
+        hd.alpha_composite(h.hd(i), pos)
+        van.alpha_composite(matched_van(h, bam_rgba(b, r, i)), pos)
+    hd = clean_frame(hd, None, "sprite")
+    # trim the empty border of both alike (a hovering creature's frame reaches down to its shadow)
+    a, b = hd.getchannel("A").point(lambda v: 255 * (v > 8)).getbbox(), van.getbbox()
+    box = (max(0, min(a[0], b[0]) - 8), max(0, min(a[1], b[1]) - 8),
+           min(size[0], max(a[2], b[2]) + 8), min(size[1], max(a[3], b[3]) + 8))
+    return hd.crop(box), van.crop(box)
+
+
 def cmd_encounters(a):
-    """HD sprites of the creatures the Encounters mod ports from BG2/IWD: no vanilla side exists in PST."""
-    made = []
-    os.makedirs(os.path.join(IMG, "encounters"), exist_ok=True)
-    for name in ENC_PICK:
-        src = os.path.join(ENC_SPRITES, name + ".HDS")
-        out = os.path.join(IMG, "encounters", f"{name.lower()}_hd.png")
-        if not os.path.exists(src):
-            print(f"  {name}: no .HDS, skipped")
+    """The Encounters mod's ports, each next to the frame BG2:EE or IWD:EE has."""
+    made = 0
+    enc_bam("bg2ee", "MAIRG1")  # opens the games
+    split = enc_allowed.split_prefixes()
+    only = set(filter(None, getattr(a, "names", "").upper().split(",")))
+    for pre, origin, label in enc_cards():
+        if only and pre not in only:
             continue
-        if os.path.exists(out):
-            os.remove(out)
+        gid = origin + "ee"
         try:
-            hds = Hds(src)
-            i = hds.biggest_frame(0)
-            if i is None:
-                i = next((k for k in range(hds.n) if hds.frames[k][5]), None)
-            if i is None:
+            base, parts = enc_parts(gid, pre, pre in split)
+            pose = None
+            if parts:  # Demogorgon's first cycles are 1x1 placeholders: take the first one with a picture
+                first = ENC_CYCLE.get(pre, 0)
+                pose = next((p for p in (enc_pose(parts, c) for c in range(first, len(parts[0][1].cycles))) if p), None)
+            if pose is None:
+                print(f"  {pre} ({label}): nothing to show")
                 continue
-            save_png(clean_frame(hds.hd(i), hds.low(i), "fx"), out, max_px=512)
-            made.append(name)
+            if pre == "MEYE":  # a few stray shadow pixels far below the eye: keep the eye
+                pose = [im.crop((0, 0, im.width, min(im.height, im.width))) for im in pose]
+            save_png(pose[0], ensure(os.path.join(IMG, "encounters", f"{pre.lower()}_hd.png")))
+            save_png(pose[1], ensure(os.path.join(IMG, "encounters", f"{pre.lower()}_van.png")))
+            made += 1
         except Exception as e:
-            print(f"  {name} failed: {e}")
-    print(f"encounters: {len(made)} sprites")
-    return made
+            print(f"  {pre} ({label}) failed: {e!r}")
+    print(f"encounters: {made} ports")
 
 
 def area_names():
@@ -878,6 +967,15 @@ def cmd_areas(a):
                 hcrop = hh.crop((x0 * 256, y0 * 256, (x0 + n) * 256, (y0 + n) * 256))
                 save_jpg(hcrop, tiles_hd, max_px=n * 256)
                 save_jpg(vcrop, tiles_van, max_px=n * 256)
+            # the viewer's pictures: ours up to AREA_PIXELS, the game's at its own size
+            huge_hd = os.path.join(IMG, "areas", f"{res.lower()}_huge_hd.webp")
+            huge_van = os.path.join(IMG, "areas", f"{res.lower()}_huge_van.webp")
+            if not os.path.exists(huge_hd):
+                im = PackTiles(res).composite(grid, prim, sec).convert("RGB")
+                k = min(1, (AREA_PIXELS / (im.width * im.height)) ** 0.5)
+                im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(huge_hd, quality=82, method=4)
+            if not os.path.exists(huge_van):
+                vanilla_area(res)[0].convert("RGB").save(huge_van, quality=88, method=4)
             made.append(res)
             print(f"  {res}: {grid[0]}x{grid[1]} cells")
         except Exception as e:
@@ -899,7 +997,8 @@ def main():
     p = sub.add_parser("areas")
     p.add_argument("--areas", default="")
     p.add_argument("--count", type=int, default=12)
-    sub.add_parser("encounters")
+    p = sub.add_parser("encounters")
+    p.add_argument("--names", default="", help="only these prefixes, e.g. MDEM,MTRO")
     sub.add_parser("manifest")
     sub.add_parser("all")
     a = ap.parse_args()
