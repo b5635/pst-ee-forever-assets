@@ -10,7 +10,6 @@ on:
       - "packs/**"
       - "manifests/**"
       - "tools/build_zip.py"
-      - "tools/halfsize.py"
       - "tools/packs.py"
       - ".github/workflows/release.yml"
   workflow_dispatch:

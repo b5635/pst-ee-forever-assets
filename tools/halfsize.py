@@ -380,7 +380,7 @@ README_NOTE = ("\nThis is the half-size (x2) version, made by shrinking the x4 a
 
 
 def readme_text(name, src):
-    t = src
+    t = src.replace("\r\n", "\n")
     for a, b in README_FIX:
         t = t.replace(a, b, 1)
     t = t.replace("\n\n", "\n\n" + README_NOTE, 1)
