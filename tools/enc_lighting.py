@@ -34,6 +34,14 @@ def ambush_maps():
     return sorted(f[:-4].upper() for f in os.listdir(areas_dir()) if re.fullmatch(r"AR95\d\d\.WED", f.upper()))
 
 
+def no_walls(wed):
+    """The WED with no wall polygons. The ambush maps' polygons are rough boxes that reach over open ground, and the depth
+    stage stood a building there: a dark house shape in every light nearby. The depth model finds the real buildings."""
+    out = bytearray(wed)
+    struct.pack_into("<I", out, struct.unpack_from("<I", wed, 0x14)[0], 0)
+    return bytes(out)
+
+
 class FolderIndex:
     """The part of GemRB's ie_formats.ResourceIndex that scenegen uses, over one folder of loose files."""
 
@@ -52,7 +60,8 @@ class FolderIndex:
 
     def get(self, name, ext):
         with open(self.files[(name.upper(), ext.lower())], "rb") as f:
-            return f.read()
+            data = f.read()
+        return no_walls(data) if ext.lower() == "wed" else data
 
     def names(self, ext):
         return sorted(n for n, e in self.files if e == ext.lower())
