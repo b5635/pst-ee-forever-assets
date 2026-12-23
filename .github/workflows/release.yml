@@ -1,6 +1,7 @@
 name: Build release zips
 
-# Any push that touches the assets rebuilds the five zips and publishes them as a release.
+# Any push that touches the assets rebuilds the zips, makes the half-size (x2) ones from the x4 art, and
+# publishes them all as one release.
 # Commits marked [skip ci] (the middle batches of a big upload) do not start it.
 on:
   push:
@@ -9,6 +10,7 @@ on:
       - "packs/**"
       - "manifests/**"
       - "tools/build_zip.py"
+      - "tools/halfsize.py"
       - "tools/packs.py"
       - ".github/workflows/release.yml"
   workflow_dispatch:
@@ -54,6 +56,21 @@ jobs:
           | \`pst_forever-hd-creatures.zip.001\` + \`.002\` | HD creature sprites (two parts, see below) |
           | \`pst_forever-hd-effects.zip\` | HD spell effects and area animations |
           | \`pst_forever-hd-portraits.zip\` | HD portraits and paperdolls |
+
+          ### Game running slowly? Try the x2 files
+
+          These are half-size versions of the same art, for PCs that struggle with the files above. A picture takes about
+          a quarter of the video memory. Start with the areas. You can mix them, for example x2 areas with x4 creatures.
+
+          | File | Use it in place of |
+          |---|---|
+          | \`pst_forever-hd-areas-x2.zip\` | HD areas |
+          | \`pst_forever-hd-creatures-x2.zip\` | HD creatures |
+          | \`pst_forever-hd-effects-x2.zip\` | HD effects |
+          | \`pst_encounters-hd-areas-x2.zip\` | Encounters HD areas |
+          | \`pst_encounters-hd-creatures-x2.zip\` | Encounters HD creatures |
+
+          They use the same file names as the x4 files. To switch, unzip one over the other and let it overwrite.
 
           Ignore "Source code". It only holds the tools that build these zips.
 
@@ -112,3 +129,33 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ needs.create-release.outputs.tag }}" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+
+  # The half-size (x2) zips, made here from the x4 art in packs/.
+  build-x2:
+    needs: create-release
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: [hd-areas, hd-creatures, hd-effects, pst-encounters-hd-areas, pst-encounters-hd-creatures]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            packs/${{ matrix.pack }}
+            tools
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install numpy==2.5.3 pillow==12.3.0 zstandard==0.25.0
+      - name: Make the half-size files and zip them
+        # the git data goes first: the runner only promises 14 GB of disk
+        run: |
+          rm -rf .git
+          python -I tools/halfsize.py --pack ${{ matrix.pack }} --jobs 4
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ needs.create-release.outputs.tag }}" dist/*-x2.zip* --repo "$GITHUB_REPOSITORY" --clobber

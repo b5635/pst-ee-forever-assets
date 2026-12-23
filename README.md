@@ -97,6 +97,7 @@ D:\hires\venv\Scripts\python.exe -I tools/site/render.py all
 
 ```
 packs/       the game files, as the zips hold them (pst_forever/... trees)
+packs-x2/    the same art at half size (x2), for slower PCs
 manifests/   one json per pack: the zip's file order, dates and CRCs
 catalog/     CATALOG.md / .json / .csv: what is upscaled and what isn't
 stash/       upscaled sprites in no zip (kept, not packed)
@@ -105,10 +106,27 @@ docs/        the website (published by GitHub Pages) and its pictures
 .github/     the two workflows: Build release zips, Site QA
 ```
 
+## Half-size (x2) packs
+
+For PCs that struggle with the x4 art, `tools/halfsize.py` makes x2 versions of the area, creature and effect
+packs. It shrinks the x4 files, so nothing gets upscaled again. A picture at x2 takes about a quarter of the
+video memory.
+
+```
+python -I tools/halfsize.py --all
+```
+
+The zips land in `dist/` with `-x2` at the end of the name. They have the same files as the x4 packs, so to switch,
+unzip one over the other in the game folder. You can mix them too, for example x2 areas with x4 creatures.
+
+The unzipped x2 files are in `packs-x2/`. The release workflow doesn't read that folder: it makes its own x2 zips from
+`packs/` on every build, so they always match the x4 art. Run the script again and copy the result over if you want
+`packs-x2/` to catch up after an art change.
+
 ## Releases
 
 Every push to `main` that touches `packs/` or `manifests/` starts the **Build release zips** workflow. It makes a
-release named `assets-<date>-<commit>` with all the zips. GitHub takes 2 GiB a file at most, so
+release named `assets-<date>-<commit>` with all the zips, x2 ones included. GitHub takes 2 GiB a file at most, so
 a zip bigger than that is cut into `.zip.001`, `.zip.002`. Join them before use:
 
 ```
@@ -185,6 +203,7 @@ sets how much of the CPU it may use, and it starts fewer workers when memory is 
 |---|---|
 | `tools/import_zip.py ZIP [--pack P]` | zip -> `packs/P/` + manifest |
 | `tools/build_zip.py --pack P \| --all [--split MB] [--out DIR]` | pack -> zip in `dist/`, checks every CRC |
+| `tools/halfsize.py --pack P \| --all [--out DIR] [--jobs N]` | x2 versions of the area, creature and effect packs, as `-x2.zip` in `dist/` (needs numpy, Pillow and zstandard) |
 | `tools/push_batches.py [--budget-mb N] [--dry-run] [--no-push] [-m MSG]` | batched commit and push |
 | `tools/catalog.py [--no-write] [--list KEY [--status todo,partial]]` | what's upscaled and what isn't, into `catalog/` |
 | `tools/hires_gui.py` | the upscaling window (`hires_gui.bat`) |
