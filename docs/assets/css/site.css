@@ -272,7 +272,7 @@ section.block > .wrap > h2 { margin-top: 4px; }
 .card .meta .sub { font-family: var(--sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin-top: 3px; }
 
 .card.tall .frame { aspect-ratio: 3 / 4; }
-.card.wide .frame { aspect-ratio: 4 / 3; }
+.card.wide .frame { aspect-ratio: 12 / 7; padding: 0; }
 
 .card button.zoomhit {
   position: absolute;
@@ -313,6 +313,8 @@ section.block > .wrap > h2 { margin-top: 4px; }
   object-fit: contain;
   pointer-events: none;
 }
+/* the game's area crop is stored at its own size: show its pixels, not a blur */
+.stage.area .pane.left img { image-rendering: pixelated; }
 /* the rebuilt side lies on top and starts at the handle; its own ground hides the original's outline */
 .stage.pair .pane.right { background: #0c0a09; clip-path: inset(0 0 0 var(--pos, 50%)); }
 
@@ -377,7 +379,7 @@ section.block > .wrap > h2 { margin-top: 4px; }
 .compare { border: 1px solid var(--line); background: var(--panel); min-width: 0; }
 .compare .stage { aspect-ratio: 4 / 3; }
 .compare.full { grid-column: 1 / -1; }
-.compare.full .stage { aspect-ratio: auto; height: min(80vh, 100vw); }
+.compare.full .stage { aspect-ratio: 12 / 7; max-height: 80vh; width: 100%; }
 
 .compare .bar {
   display: flex;

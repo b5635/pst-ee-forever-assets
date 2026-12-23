@@ -51,7 +51,7 @@
     opts = opts || {};
     var big = !!opts.big;                       // the full-window viewer
     var pair = !!item.original;
-    var root = el("div", "stage" + (pair ? " pair" : ""));
+    var root = el("div", "stage" + (pair ? " pair" : "") + (item.category === "areas" ? " area" : ""));
     var paneL = el("div", "pane left"), paneR = el("div", "pane right");
     var imgR = el("img"), imgL = pair ? el("img") : null;
     var imgs = pair ? [imgL, imgR] : [imgR];
@@ -82,24 +82,8 @@
         });
       }, { once: true });
     }
-    imgR.src = (big && item.full_image) || item.animation || item.image;
-    if (pair) imgL.src = (big && item.full_original) || item.original;
-
-    // areas: the medium picture shows at once, the big one replaces it when it is in
-    if (big && item.huge_image && !window.matchMedia("(max-width: 860px)").matches) {
-      note.textContent = "Loading full resolution…";
-      var h = [item.huge_image, item.huge_original].map(function (src) {
-        var im = new Image();
-        im.src = src;
-        return im.decode().then(function () { return im.src; });
-      });
-      Promise.all(h).then(function (src) {
-        if (dead) return;
-        imgR.src = src[0];
-        if (pair) imgL.src = src[1];
-        note.textContent = "";
-      }).catch(function () { if (!dead) note.textContent = ""; });
-    }
+    imgR.src = item.animation || item.image;
+    if (pair) imgL.src = item.original;
 
     var handle = null;
     if (pair) {
@@ -536,7 +520,7 @@
         var a = el("a", "card wide");
         a.href = "environments.html#" + it.id;
         var frame = el("div", "frame");
-        frame.style.aspectRatio = "16 / 10";
+        frame.style.aspectRatio = "12 / 7";
         var img = el("img");
         img.loading = "lazy"; img.decoding = "async";
         img.src = it.image; img.alt = it.name;
@@ -548,12 +532,8 @@
         return a;
       });
 
-      // hero image: first area, HD
       var hero = document.querySelector(".hero .bg");
-      if (hero && g.items.length) {
-        var ar = g.items.filter(function (it) { return it.category === "areas"; })[0];
-        if (ar) hero.style.backgroundImage = "url('" + (ar.full_image || ar.image) + "')";
-      }
+      if (hero && g.hero) hero.style.backgroundImage = "url('" + g.hero + "')";
     });
   }
 

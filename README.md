@@ -74,7 +74,7 @@ beside the game's own cycles.
 | `gallery.html` | Every rendered picture, filterable by category and first letter (only choices that have pictures are shown), with a full-window viewer: zoom, pan, slider, fullscreen |
 | `compare.html` | Draggable before/after sliders; side-by-side, zoom and full size on every card |
 | `creatures.html` | Party and creature sprites, plus the ones ported from Baldur's Gate II and Icewind Dale, original beside rebuilt |
-| `environments.html` | A curated sample of area types — Sigil, Curst, the Mortuary, indoors and outdoors — at full resolution, with comparisons |
+| `environments.html` | A curated sample of area types — Sigil, Curst, the Mortuary, indoors and outdoors — as close-ups at full detail, with comparisons |
 | `animations.html` | Spell effects, area animations and faces as loops |
 | `enhancements.html` | Lighting/depth data, paperdolls, smooth faces, the Encounters packs |
 | `about.html` | What the project is, how the files are built, credits, licensing |

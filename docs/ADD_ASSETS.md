@@ -32,7 +32,7 @@ D:\hires\venv\Scripts\python.exe -I tools/site/render.py all
 ```
 
 Sub-commands: `portraits`, `faces`, `sprites`, `effects`, `anims`, `areas`, `encounters`, `manifest`.
-`areas` only writes what is missing; the others render again.
+Each renders its pictures again.
 
 To show something new:
 
@@ -40,8 +40,8 @@ To show something new:
    `tools/site/render.py` (`CREATURE_KEYWORDS`, `PARTY`, `EFFECTS_PICK`, or pass
    `sprites --names NAME1,NAME2`). `cmd_sprites` then renders the game's frame and the repository's
    HD frame of the same index into `docs/assets/img/sprites/`.
-2. **An area:** `areas --areas AR0100,AR0200,...` composites the repository's tileset over the area's
-   walk grid, and the game's own tileset beside it.
+2. **An area:** `areas --areas AR0100,AR0200,...` cuts a 12x7 cell close-up out of the repository's tileset and
+   the same spot out of the game's. It picks the most detailed spot; `AREA_SPOT` in `render.py` sets one by hand.
 3. **A BG2 or IWD port:** `encounters` renders every creature on the Encounters mod's allowed list that has
    an `.HDS` in the pack or in `stash/`, next to the frame from its own game. `--names MTRO,MDEM` does only
    those. `ENC_SKIP`, `ENC_LABEL` and `ENC_CYCLE` in `render.py` leave one out, rename it or pick another pose.
@@ -68,8 +68,6 @@ A gallery entry looks like this:
 - `image` is the enhanced (or only) picture; `original`, when present, makes the entry comparable:
   the site builds a slider from it. `animation` overrides the still picture on the gallery cards and
   in the viewer.
-- `full_image` / `full_original` are what the viewer opens instead of the card's crop, and `huge_image` /
-  `huge_original` replace those once loaded (desktop only). Areas use both.
 - `origin` (`pst`, `bg2`, `iwd`) is the game a creature comes from; the creatures page filters by it.
 - `category` must be one of the ids in the manifest's `categories` list; a category with items shows
   up as a filter chip on its own.

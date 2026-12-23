@@ -430,7 +430,12 @@ ENC_SKIP = {"MDJC", "MASL", "MSOL"}   # an unused BG2 djinni; IWD's copies of BG
 ENC_LABEL = {"MDJL": "Djinni with Legs"}
 ENC_POSE = ("SD", "G1", "SC", "G11")  # standing pose first
 ENC_CYCLE = {"MGCL": 2, "MGCP": 2, "MDSW": 3, "MHAR": 1}  # these are hard to read from the front
-AREA_PIXELS = 40_000_000              # the viewer's big area pictures: pixels per picture
+AREA_CELLS = (12, 7)  # one close-up per area, in 64 px cells: 3072x1792 at x4
+# area: (x, y) cell where its close-up starts. Others get area_spot()'s pick, which likes bare floors too much.
+AREA_SPOT = {"AR0100": (10, 6), "AR0200": (10, 19), "AR0201": (9, 11), "AR0203": (38, 9), "AR0300": (13, 10),
+             "AR0400": (19, 12), "AR0500": (13, 37), "AR0600": (42, 28), "AR0700": (33, 2), "AR0800": (29, 23),
+             "AR0900": (23, 29)}
+HERO = "AR0100"
 AREAS_PICK = None  # None = pick by ARE names at run time (cmd_areas)
 
 
@@ -572,9 +577,9 @@ def cmd_manifest(a):
             source=f"packs/hd-effects/pst_forever/assets/hires/anims/{name}.HDS", order=45)
     # areas
     for f in sorted(os.listdir(os.path.join(IMG, "areas"))):
-        if not f.endswith("_hd.jpg") or "_tiles_" in f:
+        if not f.endswith("_tiles_hd.webp"):
             continue
-        res = f[:-7].upper()
+        res = f[:-len("_tiles_hd.webp")].upper()
         info = AREA_INFO.get(res)
         if info:
             label, desc, tags, featured = info
@@ -585,17 +590,8 @@ def cmd_manifest(a):
             desc = f"HD tileset of the game's area {res}."
             tags = ["area", "hd", "environment"]
             featured = False
-        tiles_hd = f"assets/img/areas/{res.lower()}_tiles_hd.jpg"
-        tiles_van = f"assets/img/areas/{res.lower()}_tiles_van.jpg"
-        have_tiles = os.path.exists(os.path.join(ROOT, "docs", tiles_hd)) and \
-            os.path.exists(os.path.join(ROOT, "docs", tiles_van))
         add(id=res.lower(), name=name, category="areas", description=desc,
-            image=tiles_hd if have_tiles else f"assets/img/areas/{f}",
-            original=tiles_van if have_tiles else f"assets/img/areas/{res.lower()}_van.jpg",
-            full_image=f"assets/img/areas/{f}",
-            full_original=f"assets/img/areas/{res.lower()}_van.jpg",
-            huge_image=f"assets/img/areas/{res.lower()}_huge_hd.webp",
-            huge_original=f"assets/img/areas/{res.lower()}_huge_van.webp",
+            image=f"assets/img/areas/{f}", original=f"assets/img/areas/{res.lower()}_tiles_van.webp",
             animation=None, tags=tags, featured=featured,
             source=f"packs/hd-areas/pst_forever/assets/hires/{res}.TIS", order=60)
 
@@ -612,9 +608,8 @@ def cmd_manifest(a):
             image=pic + "_hd.png", original=pic + "_van.png", animation=None, tags=["encounters", "ported", origin],
             source=os.path.relpath(enc_file(base), ROOT).replace(os.sep, "/"), order=55)
     # drop generated pictures nothing references any more (pruned portrait variants and the like)
-    keep = {it[k] for it in items for k in ("image", "original", "animation", "full_image", "full_original",
-                                   "huge_image", "huge_original")
-            if it.get(k)}
+    keep = {it[k] for it in items for k in ("image", "original", "animation")
+            if it.get(k)} | {f"assets/img/areas/{HERO.lower()}_{x}.jpg" for x in ("hd", "van")}
     removed = 0
     for sub in sorted(os.listdir(IMG)):
         d = os.path.join(IMG, sub)
@@ -631,7 +626,7 @@ def cmd_manifest(a):
     items.sort(key=lambda it: (it["order"], it["id"]))
     man = {"generated": datetime.datetime.now().isoformat(timespec="seconds"),
            "note": "Rendered by tools/site/render.py; paths are relative to docs/.",
-           "categories": cats, "origins": ORIGINS, "items": items}
+           "categories": cats, "origins": ORIGINS, "hero": f"assets/img/areas/{HERO.lower()}_hd.jpg", "items": items}
     os.makedirs(DATA, exist_ok=True)
     blob = json.dumps(man, indent=1, ensure_ascii=False)
     with open(os.path.join(DATA, "gallery.json"), "w", encoding="utf-8") as f:
@@ -934,54 +929,46 @@ def area_names():
     return out
 
 
+def area_spot(van):
+    """The top left cell of the AREA_CELLS window with the most to see: detail in every part, little black."""
+    g = np.asarray(van.convert("L")).astype(np.float32)
+    gh, gw = g.shape[0] // 64, g.shape[1] // 64
+    cells = g[:gh * 64, :gw * 64].reshape(gh, 64, gw, 64)
+    score = np.minimum(cells.std((1, 3)), 40) * (cells.mean((1, 3)) > 14)
+    w, h = min(AREA_CELLS[0], gw), min(AREA_CELLS[1], gh)
+    best = max(((score[y:y + h, x:x + w].mean() + score[y:y + h, x:x + w].min(), x, y)
+                for y in range(gh - h + 1) for x in range(gw - w + 1)))
+    return best[1], best[2], w, h
+
+
 def cmd_areas(a):
-    made = []
-    picks = a.areas.split(",") if a.areas else None
-    if picks is None:
-        names = area_names()
-        picks = list(names)[: a.count]
+    """One close-up per area: ours at the pack's own size, the game's at its own (the page scales it up)."""
+    if a.areas:
+        picks = a.areas.split(",")
+    else:
+        picks = sorted(f[:-len("_tiles_hd.webp")].upper() for f in os.listdir(os.path.join(IMG, "areas"))
+                       if f.endswith("_tiles_hd.webp"))
+    made = 0
     for res in picks:
         try:
             grid, prim, sec = area_grid(res)
-            van_path = ensure(os.path.join(IMG, "areas", f"{res.lower()}_van.jpg"))
-            hd_path = ensure(os.path.join(IMG, "areas", f"{res.lower()}_hd.jpg"))
-            if not os.path.exists(van_path):
-                img, _a = vanilla_area(res)
-                save_jpg(img, van_path, max_px=2200)
-            if not os.path.exists(hd_path):
-                t = PackTiles(res)
-                img = t.composite(grid, prim, sec)
-                save_jpg(img, hd_path, max_px=2200)
-            # a few tiles at a size the eye can read: centre crop, HD against the game's own pixels
-            tiles_hd = ensure(os.path.join(IMG, "areas", f"{res.lower()}_tiles_hd.jpg"))
-            tiles_van = ensure(os.path.join(IMG, "areas", f"{res.lower()}_tiles_van.jpg"))
-            if not os.path.exists(tiles_hd) or not os.path.exists(tiles_van):
-                gw, gh = grid
-                n = min(6, gw, gh)
-                x0, y0 = (gw - n) // 2, (gh - n) // 2
-                vh, _a = vanilla_area(res)
-                t = PackTiles(res)
-                hh = t.composite(grid, prim, sec)
-                vcrop = vh.crop((x0 * 64, y0 * 64, (x0 + n) * 64, (y0 + n) * 64)) \
-                    .resize((n * 256, n * 256), Image.NEAREST)
-                hcrop = hh.crop((x0 * 256, y0 * 256, (x0 + n) * 256, (y0 + n) * 256))
-                save_jpg(hcrop, tiles_hd, max_px=n * 256)
-                save_jpg(vcrop, tiles_van, max_px=n * 256)
-            # the viewer's pictures: ours up to AREA_PIXELS, the game's at its own size
-            huge_hd = os.path.join(IMG, "areas", f"{res.lower()}_huge_hd.webp")
-            huge_van = os.path.join(IMG, "areas", f"{res.lower()}_huge_van.webp")
-            if not os.path.exists(huge_hd):
-                im = PackTiles(res).composite(grid, prim, sec).convert("RGB")
-                k = min(1, (AREA_PIXELS / (im.width * im.height)) ** 0.5)
-                im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(huge_hd, quality=82, method=4)
-            if not os.path.exists(huge_van):
-                vanilla_area(res)[0].convert("RGB").save(huge_van, quality=88, method=4)
-            made.append(res)
-            print(f"  {res}: {grid[0]}x{grid[1]} cells")
+            van = vanilla_area(res)[0].convert("RGB")
+            hd = PackTiles(res).composite(grid, prim, sec).convert("RGB")
+            x, y = AREA_SPOT.get(res, (None, None))
+            w, h = AREA_CELLS
+            if x is None:
+                x, y, w, h = area_spot(van)
+            base = ensure(os.path.join(IMG, "areas", res.lower()))
+            hd.crop((x * 256, y * 256, (x + w) * 256, (y + h) * 256)).save(base + "_tiles_hd.webp", quality=86, method=6)
+            van.crop((x * 64, y * 64, (x + w) * 64, (y + h) * 64)).save(base + "_tiles_van.webp", lossless=True)
+            if res == HERO:  # the home page and the README show this one whole
+                save_jpg(van, base + "_van.jpg", max_px=2200)
+                save_jpg(hd, base + "_hd.jpg", max_px=2200)
+            made += 1
+            print(f"  {res}: {w}x{h} cells at {x},{y}", flush=True)
         except Exception as e:
-            print(f"  area {res} failed: {e}")
-    print(f"areas: {len(made)}")
-    return made
+            print(f"  area {res} failed: {e!r}")
+    print(f"areas: {made}")
 
 
 def main():

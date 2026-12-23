@@ -16,7 +16,7 @@ def main():
     bad = 0
     man = json.load(open(os.path.join(DOCS, "assets", "data", "gallery.json"), encoding="utf-8"))
     for it in man["items"]:
-        for key in ("image", "original", "animation", "full_image", "full_original", "huge_image", "huge_original"):
+        for key in ("image", "original", "animation"):
             p = it.get(key)
             if not p:
                 continue
