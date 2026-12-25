@@ -20,7 +20,7 @@ files use DXT5 texture compression and its 4x4 blocks show at browser size. Noth
 |---|---|---|---|
 | `packs/lighting` | `pst_forever-lighting.zip` | Lighting maps of all 123 areas and depth maps of 1,154 creature sprites, plus height/normal/AO streams | Dynamic lighting |
 | `packs/hd-areas` | `pst_forever-hd-areas.zip` | All 123 area tilesets at x4, doors included | HD areas (split in two parts) |
-| `packs/hd-creatures` | `pst_forever-hd-creatures.zip` | 1,157 creature sprites at x4, plus 680 for the eight character maker heroes | HD creature sprites (split in two parts) |
+| `packs/hd-creatures` | `pst_forever-hd-creatures.zip` | 1,157 creature sprites at x4, plus 680 for the eight character maker heroes | HD creature sprites (split in three parts) |
 | `packs/hd-effects` | `pst_forever-hd-effects.zip` | 237 spell effects and 107 area animations at x4 | HD spell effects and area animations |
 | `packs/hd-portraits` | `pst_forever-hd-portraits.zip` | Portraits 600x600 (was 150x150), paperdolls redrawn, faces 3x and smoother; the eight character maker heroes too | HD portraits and paperdolls |
 | `packs/pst-encounters-hd-areas` | `pst_encounters-hd-areas.zip` | Planescape Torment Encounters mod: HD ambush maps | Encounters mod |
@@ -217,6 +217,7 @@ sets how much of the CPU it may use, and it starts fewer workers when memory is 
 | `tools/import_zip.py ZIP [--pack P]` | zip -> `packs/P/` + manifest |
 | `tools/build_zip.py --pack P \| --all [--split MB] [--out DIR]` | pack -> zip in `dist/`, checks every CRC |
 | `tools/halfsize.py --pack P \| --all [--out DIR] [--jobs N]` | x2 versions of the area, creature and effect packs, as `-x2.zip` in `dist/` (needs numpy, Pillow and zstandard) |
+| `tools/aio_zip.py x4\|x2 [--out DIR]` | one zip with lighting, areas, creatures, effects and portraits, for uploading by hand (the x2 one reads `packs-x2/`) |
 | `tools/push_batches.py [--budget-mb N] [--dry-run] [--no-push] [-m MSG]` | batched commit and push |
 | `tools/catalog.py [--no-write] [--list KEY [--status todo,partial]]` | what's upscaled and what isn't, into `catalog/` |
 | `tools/hires_gui.py` | the upscaling window (`hires_gui.bat`) |

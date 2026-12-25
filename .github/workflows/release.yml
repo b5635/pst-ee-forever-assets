@@ -52,7 +52,7 @@ jobs:
           |---|---|
           | \`pst_forever-lighting.zip\` | Dynamic lighting maps (shadows, torches, time of day) |
           | \`pst_forever-hd-areas.zip.001\` + \`.002\` | HD area backgrounds (two parts, see below) |
-          | \`pst_forever-hd-creatures.zip.001\` + \`.002\` | HD creature sprites (two parts, see below) |
+          | \`pst_forever-hd-creatures.zip.001\` to \`.003\` | HD creature sprites (three parts, see below) |
           | \`pst_forever-hd-effects.zip\` | HD spell effects and area animations |
           | \`pst_forever-hd-portraits.zip\` | HD portraits and paperdolls |
 
@@ -64,7 +64,7 @@ jobs:
           | File | Use it in place of |
           |---|---|
           | \`pst_forever-hd-areas-x2.zip\` | HD areas |
-          | \`pst_forever-hd-creatures-x2.zip\` | HD creatures |
+          | \`pst_forever-hd-creatures-x2.zip.001\` + \`.002\` | HD creatures (two parts, see below) |
           | \`pst_forever-hd-effects-x2.zip\` | HD effects |
           | \`pst_encounters-hd-areas-x2.zip\` | Encounters HD areas |
           | \`pst_encounters-hd-creatures-x2.zip\` | Encounters HD creatures |
@@ -77,15 +77,15 @@ jobs:
 
           Install the PST EE Forever mod first. Then unzip into the game folder, next to \`Torment.exe\`.
 
-          ### Files ending in .001 and .002
+          ### Files ending in .001, .002 and .003
 
-          GitHub does not allow a file over 2 GiB, so HD areas and HD creatures come in two parts each.
-          Join the parts, then unzip the result:
+          GitHub does not allow a file over 2 GiB, so the biggest downloads come in parts. Get all the parts of a file,
+          join them, then unzip the result:
 
           - Windows (Command Prompt, in the download folder): \`copy /b pst_forever-hd-areas.zip.001+pst_forever-hd-areas.zip.002 pst_forever-hd-areas.zip\`
           - Linux/macOS: \`cat pst_forever-hd-areas.zip.* > pst_forever-hd-areas.zip\`
 
-          Same for \`pst_forever-hd-creatures\`. Delete the parts afterwards if you like. On Nexus Mods these are single files.
+          HD creatures have a third part, so add \`+pst_forever-hd-creatures.zip.003\` to the list. The x2 creatures have two parts. Delete the parts afterwards if you like. On Nexus Mods these are single files.
 
           ### Planescape Torment Encounters HD (only if you use that mod)
 
