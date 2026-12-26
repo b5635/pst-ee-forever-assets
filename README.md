@@ -18,7 +18,7 @@ files use DXT5 texture compression and its 4x4 blocks show at browser size. Noth
 
 | Pack folder | Zip | What it is | Needs |
 |---|---|---|---|
-| `packs/lighting` | `pst_forever-lighting.zip` | Lighting maps of all 123 areas and depth maps of 1,154 creature sprites, plus height/normal/AO streams | Dynamic lighting |
+| `packs/lighting` | `pst_forever-lighting.zip` | Lighting maps of all 123 areas and depth maps of 1,154 creature sprites, plus 680 for the eight character maker heroes, and height/normal/AO streams | Dynamic lighting |
 | `packs/hd-areas` | `pst_forever-hd-areas.zip` | All 123 area tilesets at x4, doors included | HD areas (split in two parts) |
 | `packs/hd-creatures` | `pst_forever-hd-creatures.zip` | 1,157 creature sprites at x4, plus 680 for the eight character maker heroes | HD creature sprites (split in three parts) |
 | `packs/hd-effects` | `pst_forever-hd-effects.zip` | 237 spell effects and 107 area animations at x4 | HD spell effects and area animations |
