@@ -44,11 +44,14 @@ the area it replaces. Nothing is paired by filename alone. Two examples from thi
 |---|---|
 | ![Abishai, original](docs/assets/img/sprites/cat1absb_van.png) | ![Abishai, rebuilt](docs/assets/img/sprites/cat1absb_hd.png) |
 | ![Annah, original](docs/assets/img/sprites/dat1annb_van.png) | ![Annah, rebuilt](docs/assets/img/sprites/dat1annb_hd.png) |
-| ![Morte portrait, original](docs/assets/img/portraits/stpmrt_van.png) | ![Morte portrait, rebuilt](docs/assets/img/portraits/stpmrt_hd.png) |
-| ![Area AR0100, original tileset](docs/assets/img/areas/ar0100_van.jpg) | ![Area AR0100, rebuilt tileset](docs/assets/img/areas/ar0100_hd.jpg) |
+| <img src="docs/assets/img/portraits/stpmrt_van.png" width="300" alt="Morte portrait, original"> | <img src="docs/assets/img/portraits/stpmrt_hd.png" width="300" alt="Morte portrait, rebuilt"> |
+| <img src="docs/assets/img/areas/ar0100_tiles_van.webp" width="384" alt="Area AR0100, original tiles, close-up"> | <img src="docs/assets/img/areas/ar0100_tiles_hd.webp" width="384" alt="Area AR0100, rebuilt tiles, close-up"> |
 
-The area pair above is the whole 42x30-cell map of the first area in the game, left at the game's 64-pixel
-tiles, right at the pack's 256-pixel tiles; the site lets you slide, zoom and open all 170 pairs over the whole window.
+The Morte pair and the area pair are both shown at the same size: the original portrait is the game's own
+150x150, the area pair is a close-up of the same 12x7 cells of the first area in the game — left at the game's
+64-pixel tiles, right at the pack's 256-pixel tiles, at the same zoom. Open either area picture full size to see
+the difference tile by tile. The site lets you slide, zoom and open all 170 pairs over the whole window, and the
+whole map pair (all 42x30 cells) is on the [compare page](https://b5635.github.io/pst-ee-forever-assets/compare.html) too.
 
 ## In motion
 

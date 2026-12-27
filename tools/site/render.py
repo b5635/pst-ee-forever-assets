@@ -961,7 +961,7 @@ def cmd_areas(a):
             base = ensure(os.path.join(IMG, "areas", res.lower()))
             hd.crop((x * 256, y * 256, (x + w) * 256, (y + h) * 256)).save(base + "_tiles_hd.webp", quality=86, method=6)
             van.crop((x * 64, y * 64, (x + w) * 64, (y + h) * 64)).save(base + "_tiles_van.webp", lossless=True)
-            if res == HERO:  # the home page and the README show this one whole
+            if res == HERO:  # the home page shows this one whole; the README shows the close-up instead
                 save_jpg(van, base + "_van.jpg", max_px=2200)
                 save_jpg(hd, base + "_hd.jpg", max_px=2200)
             made += 1
