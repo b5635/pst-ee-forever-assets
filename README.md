@@ -245,7 +245,8 @@ The Nexus Mods page stays the place players download from; the releases here are
   lighting and depth data are built with the mod's own tools and GemRB's scenegen. *Planescape: Torment* and its
   Enhanced Edition belong to their rights holders; the pictures here document the mod and are distributed with it,
   for people who own the game. Nothing here claims the game's art is free to redistribute.
-- The scripts and tools in this repository are **GPL-2.0-or-later**.
+- The scripts and tools in this repository are **GPL-2.0-or-later**; see [LICENSE](LICENSE). The license
+  covers the code only — the asset note above still applies to every picture and data file.
 
 ## Links
 
