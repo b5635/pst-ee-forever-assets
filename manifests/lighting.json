@@ -51,7 +51,7 @@
     {"n":"pst_forever/assets/lighting/AR0110/normal.bin","c":0,"t":[2026,12,28,16,5,39],"x":2176188416,"s":3033397,"crc":860027434},
     {"n":"pst_forever/assets/lighting/AR0200/ao.bin","c":0,"t":[2026,12,28,15,17,0],"x":2176188416,"s":328313,"crc":1508187299},
     {"n":"pst_forever/assets/lighting/AR0200/height.bin","c":0,"t":[2026,12,28,15,17,0],"x":2176188416,"s":2994105,"crc":964602677},
-    {"n":"pst_forever/assets/lighting/AR0200/lights.txt","c":8,"t":[2026,11,15,6,9,46],"x":2176188416,"s":1825,"crc":3872255812},
+    {"n":"pst_forever/assets/lighting/AR0200/lights.txt","c":8,"t":[2026,12,28,20,48,38],"x":2176188416,"s":1844,"crc":3591430303},
     {"n":"pst_forever/assets/lighting/AR0200/normal.bin","c":0,"t":[2026,12,28,15,17,0],"x":2176188416,"s":5079532,"crc":1486628652},
     {"n":"pst_forever/assets/lighting/AR0201/ao.bin","c":0,"t":[2026,12,28,15,43,7],"x":2176188416,"s":266196,"crc":2483594958},
     {"n":"pst_forever/assets/lighting/AR0201/height.bin","c":0,"t":[2026,12,28,16,6,7],"x":2176188416,"s":3341080,"crc":2667150407},

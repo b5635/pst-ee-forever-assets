@@ -148,8 +148,9 @@ the lighting was on. The guard now only lifts walls the depth net left flat and 
 On 2026-12-28 the height, normal and AO maps of 121 of the 123 core areas (AR0200 first, then the rest minus AR0609
 and AR0612) were regenerated from the fixed stage, smoothed with `tools/smooth_heights.py` and packed. AR0609 and
 AR0612 keep their old maps: the classic data used to regenerate has a 32-row WED there while the game uses 13 rows,
-so those two need the game's own tile data. The `lights.txt` files were kept as they were; their emitter heights were
-not recalculated.
+so those two need the game's own tile data. The `lights.txt` light positions and kinds were kept as they were; their
+emitter heights were not recalculated. AR0200 got one optional line in its `lights.txt` (below) for the cone's normal
+shading.
 
 ## Regenerating the maps
 
@@ -165,6 +166,15 @@ copies the maps into a game (`--install` alone uses `GAME_DIR`). Run it with `DE
 `--only` and `--skip` take comma-separated area names; without them every area in the pack is processed. Staged raw maps
 go to `work/lighting_regen` unless `--out` says otherwise. The tool reads the classic game's WEDs, so it skips AR0609
 and AR0612 with the warning above; the other areas keep the existing `lights.txt` files and do not recompute emitters.
+
+## Per-area normal strength
+
+An area's `lights.txt` can add a line `normal_strength PERCENT` (0 to 100) after its `size` line. It overrides the
+global `[lighting] normal_strength` for that area's background shading; areas without it use the global setting.
+AR0200 has `normal_strength 40`. At the default 80 the bar's big cone showed a hard light terminator down its centre:
+the normal map itself is smooth, and the line was the diffuse terminator, not a seam or a depth error. The maps are not
+changed by this line. `tools/regen_lighting.py` leaves `lights.txt` alone, so the line survives a map regeneration; a
+new run of GemRB's own lights stage does not write it.
 
 ## Releases
 
