@@ -139,6 +139,17 @@ python -I tools/smooth_heights.py --maps packs/lighting/pst_forever/assets/light
 `--manifest` writes the new sizes and CRCs, so the zip build accepts the changed files. For the Encounters maps, run it on
 `<MAPGEN_ROOT>/lighting` after `enc_lighting.py` and before `enc_lighting_zip.py`.
 
+## Roofs are not walls
+
+GemRB's depth stage used to cap every wall height at the next floor pixel below it. Under a roof that floor can be the
+floor behind the roof, so tall roofs were cut into hard rectangles; AR0200's Smoldering Corpse Bar cones showed it as
+the lighting was on. The guard now only lifts walls the depth net left flat and no longer caps a wall to that floor.
+On 2026-12-28 the height, normal and AO maps of 121 of the 123 core areas (AR0200 first, then the rest minus AR0609
+and AR0612) were regenerated from the fixed stage, smoothed with `tools/smooth_heights.py` and packed. AR0609 and
+AR0612 keep their old maps: the classic data used to regenerate has a 32-row WED there while the game uses 13 rows,
+so those two need the game's own tile data. The `lights.txt` files were kept as they were; their emitter heights were
+not recalculated.
+
 ## Releases
 
 Every push to `main` that touches `packs/` or `manifests/` starts the **Build release zips** workflow. It makes a
