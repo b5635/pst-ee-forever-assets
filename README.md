@@ -144,11 +144,27 @@ python -I tools/smooth_heights.py --maps packs/lighting/pst_forever/assets/light
 GemRB's depth stage used to cap every wall height at the next floor pixel below it. Under a roof that floor can be the
 floor behind the roof, so tall roofs were cut into hard rectangles; AR0200's Smoldering Corpse Bar cones showed it as
 the lighting was on. The guard now only lifts walls the depth net left flat and no longer caps a wall to that floor.
+`tools/regen_lighting.py` carries the same fixed guard, so regenerating from it does not bring the rectangles back.
 On 2026-12-28 the height, normal and AO maps of 121 of the 123 core areas (AR0200 first, then the rest minus AR0609
 and AR0612) were regenerated from the fixed stage, smoothed with `tools/smooth_heights.py` and packed. AR0609 and
 AR0612 keep their old maps: the classic data used to regenerate has a 32-row WED there while the game uses 13 rows,
 so those two need the game's own tile data. The `lights.txt` files were kept as they were; their emitter heights were
 not recalculated.
+
+## Regenerating the maps
+
+`tools/regen_lighting.py` runs the depth stage from `GEMRB_LIGHTING` on the classic game in `CLASSIC_GAME` (or `--game`),
+makes the normals and AO, smooths, packs, and with `--apply` writes `packs/lighting` and the manifest. `--install` also
+copies the maps into a game (`--install` alone uses `GAME_DIR`). Run it with `DEPTH_PYTHON`:
+
+```
+"%DEPTH_PYTHON%" -I tools/regen_lighting.py --only AR0200 --apply --install
+"%DEPTH_PYTHON%" -I tools/regen_lighting.py --apply --install     # every area
+```
+
+`--only` and `--skip` take comma-separated area names; without them every area in the pack is processed. Staged raw maps
+go to `work/lighting_regen` unless `--out` says otherwise. The tool reads the classic game's WEDs, so it skips AR0609
+and AR0612 with the warning above; the other areas keep the existing `lights.txt` files and do not recompute emitters.
 
 ## Releases
 
