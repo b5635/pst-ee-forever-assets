@@ -151,6 +151,15 @@ AR0612 keep their old maps: the classic data used to regenerate has a 32-row WED
 so those two need the game's own tile data. The `lights.txt` files were kept as they were; their emitter heights were
 not recalculated.
 
+## The maps since 2026-12-30
+
+The height, normal and AO maps of all 123 areas, and of the eight ambush maps the Encounters mod uses, come from
+`tools/make_heights.py` in the main repo. It measures the whole area at once with MoGe-3, so roofs and domes no longer have
+rectangles in their light. AR9504 and AR9508 and every `lights.txt` are unchanged. MoGe-3's weights are CC BY-NC-SA 4.0 (non-commercial).
+
+`tools/regen_lighting.py --apply` puts maps from the old generator back, and so does `enc_lighting_zip.py --import`
+until `<MAPGEN_ROOT>/lighting` has the new ones.
+
 ## Regenerating the maps
 
 `tools/regen_lighting.py` runs the depth stage from `GEMRB_LIGHTING` on the classic game in `CLASSIC_GAME` (or `--game`),
