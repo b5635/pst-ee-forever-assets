@@ -164,6 +164,7 @@ def enc_depth(args):
 
     SD.OUT_DIR = os.path.join(settings.get("MAPGEN_ROOT"), "depth")
     SD.read_list = lambda: names
+    SD.heroes = lambda: []  # Forever's run() adds its own hero sprites, which are not this mod's
     SD.load_bam = load_bam
     print(f"enc-depth: {len(names)} BAMs -> {SD.OUT_DIR}", flush=True)
     SD.run(argparse.Namespace(only="", limit=0, force=a.force, dome_only=False, batch=a.batch))
